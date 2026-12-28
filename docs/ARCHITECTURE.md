@@ -133,14 +133,19 @@ Mỗi endpoint mới có test chéo tổ chức.
 | Protect demo để thử | Bản demo không chặn gì | Test khóa domain cần máy có license |
 | pg-boss thay Redis | Hợp lý với tải dự kiến | Giữ |
 
-## 9. Quyết định cần người dùng xác nhận
+## 9. Quyết định
 
-1. License đã đăng ký trên máy này có phải của công ty, được dùng cho dự án này không?
-2. Viewer production dùng **domain riêng**, khác domain admin (phải mua thêm domain).
-3. Mã hóa XML khóa riêng cho tour `selfService` (đề xuất: có).
-4. Production dùng `-nolu -noex`.
-5. Tour có mật khẩu dùng token trong đường dẫn.
-6. Server production: VPS/container Linux có `krpanotools` bản Linux.
+Đã chốt (người dùng xác nhận ngày 2026-12-28):
+
+- License đã đăng ký trên máy dev là của công ty, được dùng cho dự án.
+- Viewer production dùng domain đăng ký riêng, khác domain admin.
+- XML của tour `selfService` được mã hóa khóa riêng khi publish.
+- Server production là VPS Linux, có `krpanotools` bản Linux.
+
+Còn chờ (đang là đề xuất, M09 chưa được làm theo cho tới khi chốt):
+
+- Viewer production protect thêm `-nolu -noex`.
+- Cách nhớ mật khẩu tour. Đề xuất token trong đường dẫn (mục 7) **chưa được chấp nhận**.
 
 ### Câu hỏi gửi krpano GmbH (trước khi mở cho khách)
 
