@@ -19,7 +19,7 @@ Toàn bộ khung dự án, trừ `docs/plan/` và `scripts/module.mjs`.
 
 ## Công việc
 1. pnpm workspace + Turborepo: `apps/api` (NestJS), `apps/admin` (Next.js, Tailwind, shadcn/ui), `apps/viewer`
-   (server nhỏ phục vụ preview và tour đã publish), `packages/{contracts,db,krpano-engine,skin-engine,hotspot-engine}`.
+   (server nhỏ phục vụ preview và tour đã publish), entry worker thứ hai trong `apps/api`, `packages/{contracts,db,krpano-engine,skin-engine,hotspot-engine}`.
 2. `docker-compose.yml`: PostgreSQL và MinIO. `.env.example` đầy đủ, có `ADMIN_PORT`, `API_PORT`, `VIEWER_PORT`,
    `DATABASE_URL` (tên database là `cms4vr`), `KRPANO_DIR` (đường dẫn tuyệt đối). URL giữa các app suy ra từ các cổng này.
 3. `packages/contracts`: hiện thực `docs/CONTRACTS.md` bằng Zod. `packages/db`: Prisma với **toàn bộ** schema trong

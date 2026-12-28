@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "0f6c1e2a-0000-4000-8000-000000000001",
+    "slug": "sunrise-resort",
+    "title": { "vi": "Khu nghỉ Sunrise", "en": "Sunrise Resort" },
+    "description": { "vi": "Tham quan 360°", "en": "360° tour" },
+    "selfService": true,
+    "defaultLocale": "vi",
+    "locales": ["vi", "en"],
+    "startSceneId": "5ce00000-0000-4000-8000-00000000000a",
+    "branding": { "logoUrl": "assets/brand.png", "href": "https://example.com", "position": "top-right" }
+  },
+  "scenes": [
+    {
+      "id": "5ce00000-0000-4000-8000-00000000000a",
+      "name": { "vi": "Sảnh \"chính\"", "en": "Lobby" },
+      "categoryIds": [],
+      "thumbUrl": "media/lobby/thumb.jpg",
+      "previewUrl": "media/lobby/preview.jpg",
+      "image": { "type": "cube", "url": "media/lobby/%s/l%l/%v/l%l_%s_%v_%h.jpg", "multires": "512,640,1280,2624" },
+      "view": { "hlookat": 0, "vlookat": 0, "fov": 100, "fovmin": 70, "fovmax": 140 },
+      "hotspots": [
+        { "id": "a0000000-0000-4000-8000-000000000001", "type": "image", "ath": 20, "atv": 8, "edge": "center",
+          "animation": "pulse", "tooltip": { "vi": "Ra hồ bơi", "en": "To the pool" },
+          "action": { "type": "loadScene", "sceneId": "5ce00000-0000-4000-8000-00000000000b", "transition": "blend" } },
+        { "id": "a0000000-0000-4000-8000-000000000002", "type": "text", "ath": -25, "atv": 0,
+          "text": { "vi": "Quầy lễ tân <24h>", "en": "Reception <24h>" },
+          "action": { "type": "openInfo", "title": { "vi": "Lễ tân", "en": "Reception" }, "body": { "vi": "<p>Phục vụ 24/7</p>", "en": "<p>Open 24/7</p>" } } },
+        { "id": "a0000000-0000-4000-8000-000000000003", "type": "polygon", "ath": 0, "atv": 20,
+          "points": [ { "ath": -10, "atv": 15 }, { "ath": 10, "atv": 15 }, { "ath": 10, "atv": 28 }, { "ath": -10, "atv": 28 } ],
+          "fill": { "color": "#D4AF37", "alpha": 0.25 }, "border": { "color": "#D4AF37", "alpha": 1, "width": 2 },
+          "action": { "type": "openForm", "form": "booking" } },
+        { "id": "a0000000-0000-4000-8000-000000000004", "type": "video", "ath": 45, "atv": -5, "distorted": true,
+          "videoUrl": "media/intro.mp4", "posterUrl": "media/intro.jpg", "width": 480, "height": 270, "autoplay": false, "loop": true },
+        { "id": "a0000000-0000-4000-8000-000000000005", "type": "audio", "ath": -50, "atv": 5,
+          "audioUrl": "media/welcome.mp3", "loop": false, "volume": 0.8 }
+      ]
+    },
+    {
+      "id": "5ce00000-0000-4000-8000-00000000000b",
+      "name": { "vi": "Hồ bơi", "en": "Pool" },
+      "categoryIds": [],
+      "thumbUrl": "media/pool/thumb.jpg",
+      "previewUrl": "media/pool/preview.jpg",
+      "image": { "type": "cube", "url": "media/pool/%s/l%l/%v/l%l_%s_%v_%h.jpg", "multires": "512,640,1280,2624" },
+      "view": { "hlookat": 90, "vlookat": 0, "fov": 100 },
+      "hotspots": [
+        { "id": "a0000000-0000-4000-8000-000000000006", "type": "image", "ath": 90, "atv": 8,
+          "action": { "type": "loadScene", "sceneId": "5ce00000-0000-4000-8000-00000000000a" } }
+      ]
+    }
+  ],
+  "menu": [
+    { "id": "3e000000-0000-4000-8000-000000000001", "label": { "vi": "Tham quan", "en": "Explore" }, "action": null,
+      "children": [ { "id": "3e000000-0000-4000-8000-000000000002", "label": { "vi": "Hồ bơi", "en": "Pool" },
+        "action": { "type": "loadScene", "sceneId": "5ce00000-0000-4000-8000-00000000000b" }, "children": [] } ] }
+  ],
+  "skin": { "skinId": "51000000-0000-4000-8000-000000000001", "versionId": "51000000-0000-4000-8000-000000000002",
+    "params": { "accent_color": "#D4AF37", "show_thumbs": true } },
+  "hotspotStyles": [],
+  "rooms": [],
+  "plugins": { "gyro": true, "webvr": false, "radar": false, "map": { "provider": "none" } }
+}

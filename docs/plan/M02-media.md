@@ -22,7 +22,7 @@ Kho media tập trung và quy trình biến ảnh equirectangular thành tile đ
 2. Upload: ảnh lớn (panorama hàng trăm MB) theo từng phần, có tiến độ và thử lại; kiểm tra MIME theo nội dung file, giới hạn
    kích thước, tên file an toàn. Loại media: panorama, image, icon, video, audio. SVG phải được làm sạch.
 3. Hàng đợi (pg-boss, không cần Redis): panorama → `krpanotools makepano` → tile, preview, thumbnail; đọc cấu hình ảnh từ
-   XML đầu ra và lưu vào media. Trạng thái và lỗi hiển thị trong admin, cho chạy lại. Giới hạn số job đồng thời.
+   XML đầu ra (`<image>`, xem `docs/KRPANO.md` mục 1) và lưu vào media. Trạng thái và lỗi hiển thị trong admin, cho chạy lại. Giới hạn số job đồng thời.
    Áp dụng hạn mức dung lượng theo organization và chia lượt công bằng để một khách không chiếm hết hàng đợi.
 4. Gọi tools bằng mảng tham số, không qua shell. License lấy từ biến môi trường và không ghi vào log. Thiếu tools thì báo lỗi rõ ràng.
 5. Khi không có `krpanotools`: dùng ảnh sphere đơn thu nhỏ bằng sharp, để dev và CI vẫn chạy được.
