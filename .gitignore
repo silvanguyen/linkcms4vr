@@ -1,0 +1,26 @@
+# KRPano là phần mềm có bản quyền, repo này public: KHÔNG commit viewer, tools hay license
+/vendor/krpano/
+krpano*.license
+*krpano*.zip
+*krpano*.tar.gz
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+/.worktrees/
+/storage/
+node_modules/
+dist/
+.next/
+.turbo/
+coverage/
+playwright-report/
+test-results/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
