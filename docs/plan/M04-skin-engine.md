@@ -3,8 +3,8 @@ id: M04
 title: Skin Engine
 deps: [M01]
 size: L
-status: todo
-updated:
+status: doing
+updated: 2026-12-28
 ---
 
 # M04: Skin Engine

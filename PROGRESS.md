@@ -2,7 +2,7 @@
 
 > File tự sinh bởi `scripts/module.mjs`. Không sửa tay.
 
-**Có thể chạy ngay:** M02 Media Library và xử lý panorama · M04 Skin Engine
+**Có thể chạy ngay:** M02 Media Library và xử lý panorama
 
 | Mã | Module | Trạng thái | Phụ thuộc | Cỡ | Cập nhật |
 |---|---|---|---|---|---|
@@ -10,7 +10,7 @@
 | M01 | [Nền tảng và đăng nhập](docs/plan/M01-foundation.md) | ✅ Xong | M00 | L | 2026-12-28 |
 | M02 | [Media Library và xử lý panorama](docs/plan/M02-media.md) | ⬜ Chờ | M01 | L | - |
 | M03 | [KRPano Engine sinh XML](docs/plan/M03-krpano-engine.md) | ✅ Xong | M01 | M | 2026-12-28 |
-| M04 | [Skin Engine](docs/plan/M04-skin-engine.md) | ⬜ Chờ | M01 | L | - |
+| M04 | [Skin Engine](docs/plan/M04-skin-engine.md) | 🔵 Đang làm | M01 | L | 2026-12-28 |
 | M05 | [Project, Panorama và Preview](docs/plan/M05-projects.md) | ⬜ Chờ | M02, M03, M04 | L | - |
 | M06 | [Danh mục và Menu](docs/plan/M06-menus.md) | ⬜ Chờ | M05 | S | - |
 | M07 | [Hotspot Visual Editor](docs/plan/M07-hotspot-editor.md) | ⬜ Chờ | M05 | L | - |
@@ -26,7 +26,7 @@ flowchart LR
   M01["M01 Nền tảng và đăng nhập"]:::done
   M02["M02 Media Library và xử lý panorama"]:::todo
   M03["M03 KRPano Engine sinh XML"]:::done
-  M04["M04 Skin Engine"]:::todo
+  M04["M04 Skin Engine"]:::doing
   M05["M05 Project, Panorama và Preview"]:::todo
   M06["M06 Danh mục và Menu"]:::todo
   M07["M07 Hotspot Visual Editor"]:::todo
