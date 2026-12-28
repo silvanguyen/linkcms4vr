@@ -50,39 +50,18 @@ export async function seed(db: PrismaClient, password: string): Promise<void> {
     })
   }
 
-  // Skin tạm để project mẫu có skin; M04 thay bằng skin thật
-  await db.skin.upsert({
-    where: { id: ids.skin },
-    update: {},
-    create: { id: ids.skin, slug: 'placeholder', name: 'Skin tạm', builtin: true },
-  })
-  await db.skinVersion.upsert({
-    where: { id: ids.skinVersion },
-    update: {},
-    create: {
-      id: ids.skinVersion,
-      skinId: ids.skin,
-      number: 1,
-      status: 'RELEASED',
-      manifest: {
-        schemaVersion: 1, slug: 'placeholder', name: 'Skin tạm', version: '0.1.0', runtimeApi: 1,
-        entry: { xml: 'skin.xml' }, thumbnail: 'thumbnail.jpg', params: [],
-      },
-      files: { 'skin.xml': '<krpano></krpano>' },
-    },
-  })
-  await db.skin.update({ where: { id: ids.skin }, data: { currentVersionId: ids.skinVersion } })
+  const skinId = await seedSkin(db)
 
   await db.project.upsert({
     where: { id: ids.project },
-    update: {},
+    update: { skinId },
     create: {
       id: ids.project,
       organizationId: ids.orgA,
       slug: 'sunrise-resort',
       title: { vi: 'Khu nghỉ Sunrise', en: 'Sunrise Resort' },
       description: { vi: 'Tour mẫu', en: 'Sample tour' },
-      skinId: ids.skin,
+      skinId,
       createdById: ids.admin,
     },
   })
@@ -122,6 +101,35 @@ export async function seed(db: PrismaClient, password: string): Promise<void> {
       create: { projectId: ids.project, userId, access },
     })
   }
+}
+
+/**
+ * Project mẫu dùng Minimal Clean. Nội dung thật do API nạp từ skins/ khi khởi động; ở đây chỉ giữ chỗ để có id cố định.
+ * Database cũ còn skin "placeholder" thì được đổi sang.
+ */
+async function seedSkin(db: PrismaClient): Promise<string> {
+  const { skin: id, skinVersion } = SEED_IDS
+  const slug = 'minimal-clean'
+  const synced = await db.skin.findUnique({ where: { slug } })
+  if (synced) return synced.id
+  const identity = { slug, name: 'Minimal Clean' }
+  await db.skin.upsert({ where: { id }, update: identity, create: { id, ...identity, builtin: true } })
+  await db.skinVersion.upsert({
+    where: { id: skinVersion },
+    update: {},
+    create: {
+      id: skinVersion,
+      skinId: id,
+      number: 1,
+      status: 'RELEASED',
+      manifest: {
+        schemaVersion: 1, ...identity, version: '0.1.0', runtimeApi: 1, entry: { xml: 'skin.xml' }, thumbnail: 'thumbnail.jpg', params: [],
+      },
+      files: { 'skin.xml': '<krpano></krpano>' },
+    },
+  })
+  await db.skin.update({ where: { id }, data: { currentVersionId: skinVersion } })
+  return id
 }
 
 async function main(): Promise<void> {
