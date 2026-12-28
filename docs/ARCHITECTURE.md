@@ -112,11 +112,24 @@ Mỗi endpoint mới có test chéo tổ chức.
 
 ## 7. Hosting License và bảo vệ tour
 
-- `selfService`: viewer `protect -domain -noex`, logo nhà cung cấp do engine chèn cuối, không ZIP, không đưa lên hạ tầng khách.
+- `selfService`: viewer `protect -domain -nolu -noex`, logo nhà cung cấp do engine chèn cuối, không ZIP, không đưa lên hạ tầng khách.
 - License: đăng ký cho `krpanotools` trên server lúc triển khai (từ biến môi trường hay file mount), không nằm trong image,
   log, database. Cú pháp `register` tra ở /docu/tools/ khi làm M12.
 - DOM overlay của skin (`skin.css/js`) nằm trên canvas nên **có thể** che logo hay context menu. Skin chính thức phải chừa
   góc logo và chỉ phủ toàn màn hình bằng hộp thoại đóng được; Client không sửa được mã. Overlay không hiện trong chế độ VR.
+
+### Chống tải tour về chạy trên máy cá nhân
+
+| Lớp | Chặn được |
+|---|---|
+| `-domain` | chạy trên tên miền khác |
+| `-nolu` | chạy trên `localhost`, `127.0.0.1`, IP mạng LAN |
+| XML mã hóa khóa riêng (`selfService`) | đọc lại cấu trúc tour, dùng XML với viewer khác |
+| `-noex` | viewer nạp XML, plugin từ nơi khác |
+
+Giới hạn còn lại: ảnh tile vẫn tải được (trình duyệt phải đọc được mới hiển thị); người sửa file `hosts` để tên miền
+viewer trỏ về máy mình thì viewer vẫn chạy trên máy đó. Nếu cần chặn cả trường hợp này: protect kèm `-expire` và sinh
+lại viewer định kỳ (chưa làm, vì quên sinh lại là mọi tour ngừng chạy).
 
 ## 8. Phản biện yêu cầu gốc và kế hoạch
 
@@ -138,8 +151,7 @@ Mỗi endpoint mới có test chéo tổ chức.
 - Viewer production dùng domain đăng ký riêng, khác domain admin.
 - XML của tour `selfService` được mã hóa khóa riêng khi publish.
 - Server production là VPS Linux, có `krpanotools` bản Linux.
-- Viewer production protect với `-domain` và `-noex`, **không** dùng `-nolu`. Hệ quả: người tải được file tour về vẫn chạy
-  được trên `localhost` của máy họ.
+- Viewer production protect với `-domain -nolu -noex`: tour tải về không chạy được trên máy cá nhân.
 - Không làm tính năng mật khẩu cho tour.
 
 ### Câu hỏi gửi krpano GmbH (trước khi mở cho khách)
