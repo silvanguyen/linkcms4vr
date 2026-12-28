@@ -49,7 +49,7 @@ Media nằm trong JSON (action gallery, skin params) cũng phải ghi `MediaUsag
 | Bảng | Cột | Ràng buộc, index |
 |---|---|---|
 | `Skin` | `organizationId?`, `slug`, `name`, `builtin bool`, `clonedFromId?`, `currentVersionId?`, `thumbnailKey?`, `archivedAt?` | `UNIQUE(slug)`; `organizationId` null = dùng chung; `builtin` = chỉ đọc |
-| `SkinVersion` | `skinId`, `number int`, `status` (DRAFT, RELEASED), `manifest jsonb`, `files jsonb` (path → nội dung chữ hoặc storageKey), `note?`, `createdById?` | `UNIQUE(skinId, number)`; FK→Skin (cascade); bản RELEASED bất biến |
+| `SkinVersion` | `skinId`, `number int`, `status` (DRAFT, RELEASED), `manifest jsonb`, `files jsonb` (path → nội dung chữ hoặc `{ base64 }`, tối đa 5 MB cả gói), `note?`, `createdById?` | `UNIQUE(skinId, number)`; FK→Skin (cascade); bản RELEASED bất biến |
 
 ## Project, scene, hotspot
 

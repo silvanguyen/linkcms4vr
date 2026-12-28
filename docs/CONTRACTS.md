@@ -164,6 +164,8 @@ type SkinParam = { key: string /* ^[a-z][a-z0-9_]{0,40}$ */; label: LocalizedStr
 ```
 
 Thứ tự ghép giá trị: `default` trong manifest → `project.skinParams`. Giá trị sai kiểu hoặc khóa lạ bị từ chối.
+`image`: giá trị của project là media id, chuỗi rỗng nghĩa là bỏ ảnh; `default` là `null` hoặc file `assets/…` trong gói.
+`SkinVersion.files`: đường dẫn → chuỗi (file chữ) hoặc `{ "base64": "…" }` (file nhị phân).
 
 ## 5. Quy ước REST
 
@@ -181,7 +183,7 @@ Thứ tự ghép giá trị: `default` trong manifest → `project.skinParams`. 
 | M01 | `POST /auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/accept-invite`; `GET /auth/me`; CRUD `/organizations`, `/users`; `POST /users/invite` |
 | M02 | CRUD `/media`; `POST /media/uploads`, `PUT /media/uploads/:id/parts/:n`, `POST /media/uploads/:id/complete`; `POST /media/:id/reprocess`; CRUD `/media-folders` |
 | M03 | (không có) |
-| M04 | `GET/POST /skins`; `GET/PATCH/DELETE /skins/:id`; `POST /skins/:id/clone`; `GET /skins/:id/params`; `GET /skins/:id/files`, `GET/PUT /skins/:id/files/*`; `GET/POST /skins/:id/versions`, `POST /skins/:id/versions/:v/restore`; `POST /skins/import`, `GET /skins/:id/export` |
+| M04 | `GET/POST /skins`; `GET/PATCH/DELETE /skins/:id`; `POST /skins/:id/clone`; `GET /skins/:id/params`; `GET /skins/:id/files`, `GET /skins/:id/thumbnail`; `GET/PUT/DELETE /skins/:id/files/*` (nội dung thô, `application/octet-stream`); `GET/POST /skins/:id/versions`, `POST /skins/:id/versions/:v/restore`; `POST /skins/import`, `GET /skins/:id/export` |
 | M05 | CRUD `/projects`; `POST /projects/:id/duplicate`; `PUT /projects/:id/members`; `PUT /projects/:id/skin`; CRUD `/projects/:id/scenes`, `PUT /projects/:id/scenes/order`; `GET /projects/:id/document`; `POST /projects/:id/preview-token`; `GET/PUT /projects/:id/advanced-xml`, `GET /projects/:id/generated-xml` |
 | M06 | CRUD `/categories`, `/menus`; `PUT /menus/:id/items` (cả cây) |
 | M07 | CRUD `/scenes/:sceneId/hotspots`, `PUT /scenes/:sceneId/hotspots/batch`; CRUD `/projects/:id/hotspot-styles` |
@@ -235,16 +237,32 @@ Mọi thông điệp: `{ source: 'cms4vr', v: 1, type, requestId?, payload }`. H
 
 `window.cms4vr` trong trang viewer; skin chỉ dùng giao diện này.
 
+Mô tả từng lệnh: [skins/README.md](../skins/README.md). Kiểu đầy đủ kèm chú thích: `packages/contracts/src/skin.ts`.
+
 ```ts
 interface SkinRuntime {
+  root: HTMLElement                    // nơi skin.js gắn DOM
+  getProject(): { title: string; description: string }
   getScenes(): { id: Id; name: string; thumbUrl: string; categoryIds: Id[] }[]
+  getScene(): Id | null
   getMenu(): MenuNode[]
   getLocale(): LocaleCode
   getLocales(): LocaleCode[]
   setLocale(code: LocaleCode): void
+  text(value: LocalizedString): string
+  getSettings(): Record<string, string | number | boolean | null>
+  getFeatures(): { gyro: boolean; webvr: boolean; radar: boolean; map: boolean; fullscreen: boolean }
   loadScene(id: Id, view?: View): void
   run(action: HotspotAction): void     // popup, gallery, form, URL, media
-  on(event: 'sceneChange' | 'localeChange', handler: (value: string) => void): () => void
-  root: HTMLElement                    // nơi skin.js gắn DOM
+  zoom(steps: number): void
+  toggleFullscreen(): void
+  toggleGyro(): void
+  enterVr(): void
+  setMap(placement: MapPlacement | null): void
+  getShareUrl(): string
+  callSkinAction(name: `skin_${string}`): void
+  on(event: 'ready' | 'sceneChange' | 'localeChange' | 'settingsChange' | 'featuresChange', handler: (value: string) => void): () => void
 }
 ```
+
+Trang chứa viewer khởi động bằng `cms4vrStart(options)` ([packages/skin-engine](../packages/skin-engine/README.md)); XML gọi `cms4vr.hotspot(name, event?)`.
