@@ -3,8 +3,8 @@ id: M00
 title: Kiến trúc và hợp đồng
 deps: []
 size: M
-status: todo
-updated:
+status: doing
+updated: 2026-12-28
 ---
 
 # M00: Kiến trúc và hợp đồng
