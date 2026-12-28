@@ -1,0 +1,763 @@
+// Toàn bộ schema theo docs/DATABASE.md. Sau M01 chỉ thêm cột nullable hoặc có default.
+// Ràng buộc Prisma không mô tả được (CHECK, NULLS NOT DISTINCT, trigger) nằm trong SQL của migration.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OrganizationStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+  CLIENT
+}
+
+enum UserStatus {
+  INVITED
+  ACTIVE
+  DISABLED
+}
+
+enum MediaType {
+  PANORAMA
+  IMAGE
+  ICON
+  VIDEO
+  AUDIO
+}
+
+enum MediaStatus {
+  UPLOADING
+  QUEUED
+  PROCESSING
+  READY
+  FAILED
+}
+
+enum MediaOwnerType {
+  SCENE
+  HOTSPOT
+  HOTSPOT_STYLE
+  MENU_ITEM
+  ROOM
+  PROJECT
+  PROJECT_VERSION
+}
+
+enum SkinVersionStatus {
+  DRAFT
+  RELEASED
+}
+
+enum ProjectStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ProjectAccess {
+  VIEW
+  EDIT
+}
+
+enum HotspotType {
+  IMAGE
+  TEXT
+  POLYGON
+  VIDEO
+  AUDIO
+}
+
+enum VersionStatus {
+  QUEUED
+  BUILDING
+  READY
+  FAILED
+}
+
+enum PublishTarget {
+  LOCAL
+  S3
+}
+
+enum RoomKind {
+  ROOM
+  APARTMENT
+  AMENITY
+}
+
+enum PriceUnit {
+  NIGHT
+  MONTH
+  TOTAL
+}
+
+enum LeadType {
+  BOOKING
+  CONTACT
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  WON
+  LOST
+  SPAM
+}
+
+enum DeliveryChannel {
+  EMAIL
+  WEBHOOK
+}
+
+enum DeliveryStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+enum AnalyticsEventType {
+  TOUR_OPEN
+  SCENE_VIEW
+  SCENE_TIME
+  HOTSPOT_CLICK
+  FORM_SUBMIT
+}
+
+model Organization {
+  id                String             @id @default(uuid(7)) @db.Uuid
+  name              String
+  slug              String             @unique
+  status            OrganizationStatus @default(ACTIVE)
+  storageQuotaBytes BigInt             @map("storage_quota_bytes")
+  storageUsedBytes  BigInt             @default(0) @map("storage_used_bytes")
+  projectQuota      Int                @map("project_quota")
+  providerBranding  Json?              @map("provider_branding")
+  users             User[]
+  categories        Category[]
+  menus             Menu[]
+  mediaFolders      MediaFolder[]
+  media             Media[]
+  skins             Skin[]
+  projects          Project[]
+  hotspotStyles     HotspotStyle[]
+  createdAt         DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime           @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("organizations")
+}
+
+model User {
+  id                String           @id @default(uuid(7)) @db.Uuid
+  email             String           @unique @db.Citext
+  passwordHash      String?          @map("password_hash")
+  name              String
+  role              Role
+  organizationId    String?          @map("organization_id") @db.Uuid
+  status            UserStatus       @default(INVITED)
+  locale            String           @default("vi")
+  lastLoginAt       DateTime?        @map("last_login_at") @db.Timestamptz(3)
+  organization      Organization?    @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  refreshTokens     RefreshToken[]
+  invites           Invite[]
+  memberships       ProjectMember[]
+  createdMedia      Media[]
+  createdProjects   Project[]
+  skinVersions      SkinVersion[]
+  publishedVersions ProjectVersion[]
+  createdAt         DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([organizationId])
+  @@map("users")
+}
+
+model RefreshToken {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  familyId     String    @map("family_id") @db.Uuid
+  tokenHash    String    @unique @map("token_hash")
+  expiresAt    DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt    DateTime? @map("revoked_at") @db.Timestamptz(3)
+  replacedById String?   @map("replaced_by_id") @db.Uuid
+  userAgent    String?   @map("user_agent")
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("refresh_tokens")
+}
+
+model Invite {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  tokenHash  String    @unique @map("token_hash")
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(3)
+  acceptedAt DateTime? @map("accepted_at") @db.Timestamptz(3)
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([userId])
+  @@map("invites")
+}
+
+model LoginAttempt {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  email     String
+  ipHash    String   @map("ip_hash")
+  success   Boolean
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([email, createdAt])
+  @@index([ipHash, createdAt])
+  @@map("login_attempts")
+}
+
+model AuditLog {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  actorId        String?  @map("actor_id") @db.Uuid
+  organizationId String?  @map("organization_id") @db.Uuid
+  action         String
+  entityType     String   @map("entity_type")
+  entityId       String   @map("entity_id")
+  data           Json     @default("{}")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([organizationId, createdAt])
+  @@map("audit_logs")
+}
+
+model Category {
+  id             String        @id @default(uuid(7)) @db.Uuid
+  organizationId String?       @map("organization_id") @db.Uuid
+  parentId       String?       @map("parent_id") @db.Uuid
+  name           Json
+  slug           String
+  position       Int           @default(0)
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  parent         Category?     @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children       Category[]    @relation("CategoryTree")
+  projects       Project[]
+  scenes         Scene[]
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([organizationId, parentId, slug])
+  @@map("categories")
+}
+
+model Menu {
+  id             String        @id @default(uuid(7)) @db.Uuid
+  organizationId String?       @map("organization_id") @db.Uuid
+  projectId      String?       @unique @map("project_id") @db.Uuid
+  baseMenuId     String?       @map("base_menu_id") @db.Uuid
+  name           String
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project        Project?      @relation(fields: [projectId, organizationId], references: [id, organizationId], onDelete: Cascade, onUpdate: NoAction)
+  baseMenu       Menu?         @relation("MenuOverride", fields: [baseMenuId], references: [id], onDelete: SetNull)
+  overrides      Menu[]        @relation("MenuOverride")
+  items          MenuItem[]
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([organizationId])
+  @@map("menus")
+}
+
+model MenuItem {
+  id        String     @id @default(uuid(7)) @db.Uuid
+  menuId    String     @map("menu_id") @db.Uuid
+  parentId  String?    @map("parent_id") @db.Uuid
+  label     Json
+  icon      String?
+  action    Json?
+  position  Int        @default(0)
+  hidden    Boolean    @default(false)
+  sceneId   String?    @map("scene_id") @db.Uuid
+  menu      Menu       @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  parent    MenuItem?  @relation("MenuItemTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children  MenuItem[] @relation("MenuItemTree")
+  scene     Scene?     @relation(fields: [sceneId], references: [id], onDelete: SetNull)
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([menuId, parentId, position])
+  @@map("menu_items")
+}
+
+model MediaFolder {
+  id             String        @id @default(uuid(7)) @db.Uuid
+  organizationId String        @map("organization_id") @db.Uuid
+  parentId       String?       @map("parent_id") @db.Uuid
+  name           String
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  parent         MediaFolder?  @relation("FolderTree", fields: [parentId, organizationId], references: [id, organizationId], onDelete: Cascade, onUpdate: NoAction)
+  children       MediaFolder[] @relation("FolderTree")
+  media          Media[]
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([id, organizationId])
+  @@unique([organizationId, parentId, name])
+  @@map("media_folders")
+}
+
+model Media {
+  id             String          @id @default(uuid(7)) @db.Uuid
+  organizationId String          @map("organization_id") @db.Uuid
+  folderId       String?         @map("folder_id") @db.Uuid
+  type           MediaType
+  status         MediaStatus     @default(UPLOADING)
+  name           String
+  alt            Json?
+  tags           String[]        @default([])
+  mimeType       String          @map("mime_type")
+  sizeBytes      BigInt          @map("size_bytes")
+  derivedBytes   BigInt          @default(0) @map("derived_bytes")
+  width          Int?
+  height         Int?
+  durationSec    Float?          @map("duration_sec")
+  storageKey     String          @unique @map("storage_key")
+  checksum       String?
+  meta           Json            @default("{}")
+  errorCode      String?         @map("error_code")
+  errorDetail    String?         @map("error_detail")
+  createdById    String?         @map("created_by_id") @db.Uuid
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  folder         MediaFolder?    @relation(fields: [folderId, organizationId], references: [id, organizationId], onDelete: SetNull, onUpdate: NoAction)
+  createdBy      User?           @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  uploadSessions UploadSession[]
+  usages         MediaUsage[]
+  scenes         Scene[]
+  rooms          RoomMedia[]
+  createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([id, organizationId])
+  @@index([organizationId, type, createdAt])
+  @@index([tags], type: Gin)
+  @@map("media")
+}
+
+model UploadSession {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  mediaId        String   @map("media_id") @db.Uuid
+  uploadKey      String   @map("upload_key")
+  partSize       Int      @map("part_size")
+  totalSize      BigInt   @map("total_size")
+  receivedParts  Int[]    @default([]) @map("received_parts")
+  expiresAt      DateTime @map("expires_at") @db.Timestamptz(3)
+  media          Media    @relation(fields: [mediaId, organizationId], references: [id, organizationId], onDelete: Cascade, onUpdate: NoAction)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([mediaId])
+  @@index([expiresAt])
+  @@map("upload_sessions")
+}
+
+model MediaUsage {
+  mediaId        String         @map("media_id") @db.Uuid
+  ownerType      MediaOwnerType @map("owner_type")
+  ownerId        String         @map("owner_id") @db.Uuid
+  organizationId String         @map("organization_id") @db.Uuid
+  media          Media          @relation(fields: [mediaId, organizationId], references: [id, organizationId], onDelete: Restrict, onUpdate: NoAction)
+  createdAt      DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@id([mediaId, ownerType, ownerId])
+  @@index([ownerType, ownerId])
+  @@map("media_usages")
+}
+
+model Skin {
+  id               String        @id @default(uuid(7)) @db.Uuid
+  organizationId   String?       @map("organization_id") @db.Uuid
+  slug             String        @unique
+  name             String
+  builtin          Boolean       @default(false)
+  clonedFromId     String?       @map("cloned_from_id") @db.Uuid
+  currentVersionId String?       @unique @map("current_version_id") @db.Uuid
+  thumbnailKey     String?       @map("thumbnail_key")
+  archivedAt       DateTime?     @map("archived_at") @db.Timestamptz(3)
+  organization     Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  clonedFrom       Skin?         @relation("SkinClone", fields: [clonedFromId], references: [id], onDelete: SetNull)
+  clones           Skin[]        @relation("SkinClone")
+  currentVersion   SkinVersion?  @relation("CurrentSkinVersion", fields: [currentVersionId], references: [id], onDelete: SetNull)
+  versions         SkinVersion[] @relation("SkinVersions")
+  projects         Project[]
+  createdAt        DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("skins")
+}
+
+model SkinVersion {
+  id          String            @id @default(uuid(7)) @db.Uuid
+  skinId      String            @map("skin_id") @db.Uuid
+  number      Int
+  status      SkinVersionStatus @default(DRAFT)
+  manifest    Json
+  files       Json
+  note        String?
+  createdById String?           @map("created_by_id") @db.Uuid
+  skin        Skin              @relation("SkinVersions", fields: [skinId], references: [id], onDelete: Cascade)
+  createdBy   User?             @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  currentOf   Skin?             @relation("CurrentSkinVersion")
+  projects    Project[]
+  createdAt   DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime          @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([skinId, number])
+  @@map("skin_versions")
+}
+
+model Project {
+  id                  String           @id @default(uuid(7)) @db.Uuid
+  organizationId      String           @map("organization_id") @db.Uuid
+  categoryId          String?          @map("category_id") @db.Uuid
+  slug                String           @unique
+  title               Json
+  description         Json
+  status              ProjectStatus    @default(DRAFT)
+  selfService         Boolean          @default(false) @map("self_service")
+  defaultLocale       String           @default("vi") @map("default_locale")
+  locales             String[]         @default(["vi", "en"])
+  startSceneId        String?          @map("start_scene_id") @db.Uuid
+  skinId              String           @map("skin_id") @db.Uuid
+  skinVersionId       String?          @map("skin_version_id") @db.Uuid
+  skinParams          Json             @default("{}") @map("skin_params")
+  branding            Json             @default("{}")
+  seo                 Json             @default("{}")
+  plugins             Json             @default("{}")
+  advancedXml         String?          @map("advanced_xml")
+  allowedEmbedDomains String[]         @default([]) @map("allowed_embed_domains")
+  activeVersionId     String?          @unique @map("active_version_id") @db.Uuid
+  createdById         String           @map("created_by_id") @db.Uuid
+  revision            Int              @default(1)
+  deletedAt           DateTime?        @map("deleted_at") @db.Timestamptz(3)
+  organization        Organization     @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  category            Category?        @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  startScene          Scene?           @relation("StartScene", fields: [startSceneId, organizationId], references: [id, organizationId], onDelete: SetNull, onUpdate: NoAction)
+  skin                Skin             @relation(fields: [skinId], references: [id], onDelete: Restrict)
+  skinVersion         SkinVersion?     @relation(fields: [skinVersionId], references: [id], onDelete: Restrict)
+  activeVersion       ProjectVersion?  @relation("ActiveVersion", fields: [activeVersionId, organizationId], references: [id, organizationId], onDelete: SetNull, onUpdate: NoAction)
+  createdBy           User             @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  members             ProjectMember[]
+  scenes              Scene[]          @relation("ProjectScenes")
+  menus               Menu[]
+  hotspotStyles       HotspotStyle[]
+  versions            ProjectVersion[] @relation("ProjectVersions")
+  rooms               Room[]
+  leadForms           LeadForm[]
+  leads               Lead[]
+  events              AnalyticsEvent[]
+  daily               AnalyticsDaily[]
+  createdAt           DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt           DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([id, organizationId])
+  @@unique([startSceneId, organizationId])
+  @@unique([activeVersionId, organizationId])
+  @@index([organizationId, status])
+  @@map("projects")
+}
+
+model ProjectMember {
+  projectId String        @map("project_id") @db.Uuid
+  userId    String        @map("user_id") @db.Uuid
+  access    ProjectAccess
+  project   Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@id([projectId, userId])
+  @@index([userId])
+  @@map("project_members")
+}
+
+model Scene {
+  id             String     @id @default(uuid(7)) @db.Uuid
+  organizationId String     @map("organization_id") @db.Uuid
+  projectId      String     @map("project_id") @db.Uuid
+  mediaId        String     @map("media_id") @db.Uuid
+  categoryId     String?    @map("category_id") @db.Uuid
+  name           Json
+  position       Int        @default(0)
+  enabled        Boolean    @default(true)
+  view           Json
+  mapPosition    Json?      @map("map_position")
+  advancedXml    String?    @map("advanced_xml")
+  revision       Int        @default(1)
+  project        Project    @relation("ProjectScenes", fields: [projectId, organizationId], references: [id, organizationId], onDelete: Cascade, onUpdate: NoAction)
+  media          Media      @relation(fields: [mediaId, organizationId], references: [id, organizationId], onDelete: Restrict, onUpdate: NoAction)
+  category       Category?  @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  startOf        Project?   @relation("StartScene")
+  hotspots       Hotspot[]  @relation("SceneHotspots")
+  incoming       Hotspot[]  @relation("HotspotTarget")
+  menuItems      MenuItem[]
+  rooms          Room[]
+  createdAt      DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([id, organizationId])
+  @@index([projectId, position])
+  @@map("scenes")
+}
+
+model HotspotStyle {
+  id             String       @id @default(uuid(7)) @db.Uuid
+  organizationId String       @map("organization_id") @db.Uuid
+  projectId      String?      @map("project_id") @db.Uuid
+  name           String
+  config         Json         @default("{}")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  project        Project?     @relation(fields: [projectId, organizationId], references: [id, organizationId], onDelete: Cascade, onUpdate: NoAction)
+  hotspots       Hotspot[]
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([id, organizationId])
+  @@index([organizationId, projectId])
+  @@map("hotspot_styles")
+}
+
+model Hotspot {
+  id             String        @id @default(uuid(7)) @db.Uuid
+  organizationId String        @map("organization_id") @db.Uuid
+  sceneId        String        @map("scene_id") @db.Uuid
+  styleId        String?       @map("style_id") @db.Uuid
+  type           HotspotType
+  ath            Float
+  atv            Float
+  props          Json          @default("{}")
+  action         Json?
+  targetSceneId  String?       @map("target_scene_id") @db.Uuid
+  roomId         String?       @map("room_id") @db.Uuid
+  position       Int           @default(0)
+  revision       Int           @default(1)
+  scene          Scene         @relation("SceneHotspots", fields: [sceneId, organizationId], references: [id, organizationId], onDelete: Cascade, onUpdate: NoAction)
+  style          HotspotStyle? @relation(fields: [styleId, organizationId], references: [id, organizationId], onDelete: SetNull, onUpdate: NoAction)
+  targetScene    Scene?        @relation("HotspotTarget", fields: [targetSceneId, organizationId], references: [id, organizationId], onDelete: SetNull, onUpdate: NoAction)
+  room           Room?         @relation(fields: [roomId, organizationId], references: [id, organizationId], onDelete: SetNull, onUpdate: NoAction)
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([sceneId, position])
+  @@map("hotspots")
+}
+
+model ProjectVersion {
+  id             String        @id @default(uuid(7)) @db.Uuid
+  organizationId String        @map("organization_id") @db.Uuid
+  projectId      String        @map("project_id") @db.Uuid
+  number         Int
+  status         VersionStatus @default(QUEUED)
+  note           String?
+  document       Json
+  storagePrefix  String        @map("storage_prefix")
+  target         PublishTarget @default(LOCAL)
+  sizeBytes      BigInt        @default(0) @map("size_bytes")
+  errorCode      String?       @map("error_code")
+  errorDetail    String?       @map("error_detail")
+  publishedById  String        @map("published_by_id") @db.Uuid
+  publishedAt    DateTime?     @map("published_at") @db.Timestamptz(3)
+  project        Project       @relation("ProjectVersions", fields: [projectId, organizationId], references: [id, organizationId], onDelete: Cascade, onUpdate: NoAction)
+  publishedBy    User          @relation(fields: [publishedById], references: [id], onDelete: Restrict)
+  activeOf       Project?      @relation("ActiveVersion")
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([id, organizationId])
+  @@unique([projectId, number])
+  @@map("project_versions")
+}
+
+model Room {
+  id             String      @id @default(uuid(7)) @db.Uuid
+  organizationId String      @map("organization_id") @db.Uuid
+  projectId      String      @map("project_id") @db.Uuid
+  sceneId        String?     @map("scene_id") @db.Uuid
+  kind           RoomKind
+  name           Json
+  description    Json
+  priceAmount    Decimal?    @map("price_amount") @db.Decimal(14, 2)
+  currency       String?     @db.Char(3)
+  priceUnit      PriceUnit?  @map("price_unit")
+  areaM2         Decimal?    @map("area_m2") @db.Decimal(8, 2)
+  capacity       Int?
+  view           Json?
+  features       Json        @default("[]")
+  openingHours   Json?       @map("opening_hours")
+  attributes     Json        @default("{}")
+  position       Int         @default(0)
+  project        Project     @relation(fields: [projectId, organizationId], references: [id, organizationId], onDelete: Cascade, onUpdate: NoAction)
+  scene          Scene?      @relation(fields: [sceneId, organizationId], references: [id, organizationId], onDelete: SetNull, onUpdate: NoAction)
+  media          RoomMedia[]
+  hotspots       Hotspot[]
+  leads          Lead[]
+  createdAt      DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([id, organizationId])
+  @@index([projectId, position])
+  @@map("rooms")
+}
+
+model RoomMedia {
+  roomId         String   @map("room_id") @db.Uuid
+  mediaId        String   @map("media_id") @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  position       Int      @default(0)
+  room           Room     @relation(fields: [roomId, organizationId], references: [id, organizationId], onDelete: Cascade, onUpdate: NoAction)
+  media          Media    @relation(fields: [mediaId, organizationId], references: [id, organizationId], onDelete: Restrict, onUpdate: NoAction)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@id([roomId, mediaId])
+  @@map("room_media")
+}
+
+model LeadForm {
+  id               String   @id @default(uuid(7)) @db.Uuid
+  organizationId   String   @map("organization_id") @db.Uuid
+  projectId        String   @map("project_id") @db.Uuid
+  type             LeadType
+  fields           Json     @default("[]")
+  notifyEmails     String[] @default([]) @map("notify_emails")
+  webhookUrl       String?  @map("webhook_url")
+  webhookSecretEnc String?  @map("webhook_secret_enc")
+  consentText      Json     @map("consent_text")
+  active           Boolean  @default(true)
+  project          Project  @relation(fields: [projectId, organizationId], references: [id, organizationId], onDelete: Cascade, onUpdate: NoAction)
+  leads            Lead[]
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([id, organizationId])
+  @@unique([projectId, type])
+  @@map("lead_forms")
+}
+
+model Lead {
+  id             String         @id @default(uuid(7)) @db.Uuid
+  organizationId String         @map("organization_id") @db.Uuid
+  projectId      String         @map("project_id") @db.Uuid
+  formId         String?        @map("form_id") @db.Uuid
+  roomId         String?        @map("room_id") @db.Uuid
+  type           LeadType
+  status         LeadStatus     @default(NEW)
+  name           String
+  email          String?
+  phone          String?
+  checkIn        DateTime?      @map("check_in") @db.Date
+  checkOut       DateTime?      @map("check_out") @db.Date
+  message        String?
+  data           Json           @default("{}")
+  consentAt      DateTime       @map("consent_at") @db.Timestamptz(3)
+  locale         String
+  project        Project        @relation(fields: [projectId, organizationId], references: [id, organizationId], onDelete: Cascade, onUpdate: NoAction)
+  form           LeadForm?      @relation(fields: [formId, organizationId], references: [id, organizationId], onDelete: SetNull, onUpdate: NoAction)
+  room           Room?          @relation(fields: [roomId, organizationId], references: [id, organizationId], onDelete: SetNull, onUpdate: NoAction)
+  notes          LeadNote[]
+  deliveries     LeadDelivery[]
+  createdAt      DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([id, organizationId])
+  @@index([organizationId, projectId, createdAt])
+  @@map("leads")
+}
+
+model LeadNote {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  leadId         String   @map("lead_id") @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  authorId       String?  @map("author_id") @db.Uuid
+  body           String
+  lead           Lead     @relation(fields: [leadId, organizationId], references: [id, organizationId], onDelete: Cascade, onUpdate: NoAction)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([leadId])
+  @@map("lead_notes")
+}
+
+model LeadDelivery {
+  id             String          @id @default(uuid(7)) @db.Uuid
+  leadId         String          @map("lead_id") @db.Uuid
+  organizationId String          @map("organization_id") @db.Uuid
+  channel        DeliveryChannel
+  status         DeliveryStatus  @default(PENDING)
+  attempts       Int             @default(0)
+  lastError      String?         @map("last_error")
+  lead           Lead            @relation(fields: [leadId, organizationId], references: [id, organizationId], onDelete: Cascade, onUpdate: NoAction)
+  createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([status, createdAt])
+  @@index([leadId])
+  @@map("lead_deliveries")
+}
+
+model AnalyticsEvent {
+  id             BigInt             @id @default(autoincrement())
+  organizationId String             @map("organization_id") @db.Uuid
+  projectId      String             @map("project_id") @db.Uuid
+  sessionId      String             @map("session_id")
+  type           AnalyticsEventType
+  sceneId        String?            @map("scene_id") @db.Uuid
+  hotspotId      String?            @map("hotspot_id") @db.Uuid
+  durationMs     Int?               @map("duration_ms")
+  device         String
+  referrerHost   String?            @map("referrer_host")
+  occurredAt     DateTime           @map("occurred_at") @db.Timestamptz(3)
+  project        Project            @relation(fields: [projectId, organizationId], references: [id, organizationId], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([projectId, occurredAt])
+  @@index([occurredAt], type: Brin)
+  @@map("analytics_events")
+}
+
+model AnalyticsDaily {
+  organizationId String   @map("organization_id") @db.Uuid
+  projectId      String   @map("project_id") @db.Uuid
+  date           DateTime @db.Date
+  metric         String
+  dimension      String   @default("")
+  value          BigInt   @default(0)
+  totalMs        BigInt   @default(0) @map("total_ms")
+  project        Project  @relation(fields: [projectId, organizationId], references: [id, organizationId], onDelete: Cascade, onUpdate: NoAction)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@id([projectId, date, metric, dimension])
+  @@map("analytics_daily")
+}
+
+model SystemSetting {
+  key       String   @id
+  value     Json
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("system_settings")
+}

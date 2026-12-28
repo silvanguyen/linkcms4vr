@@ -24,3 +24,6 @@ test-results/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+
+# Prisma client sinh tự động
+/packages/db/src/generated/

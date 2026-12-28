@@ -1,0 +1,37 @@
+# Một bộ dịch vụ dùng chung cho mọi worktree (mỗi worktree chỉ khác tên database)
+name: cms4vr
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cms4vr
+      POSTGRES_PASSWORD: cms4vr
+      POSTGRES_DB: cms4vr
+    ports:
+      - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U cms4vr']
+      interval: 5s
+      retries: 10
+
+  minio:
+    # MinIO đã ngừng phát hành image chính thức; dùng bản build của Chainguard
+    image: cgr.dev/chainguard/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ':9001'
+    environment:
+      MINIO_ROOT_USER: cms4vr
+      MINIO_ROOT_PASSWORD: cms4vr-dev-secret
+    ports:
+      - '127.0.0.1:${MINIO_PORT:-9000}:9000'
+      - '127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001'
+    volumes:
+      - minio-data:/data
+
+volumes:
+  postgres-data:
+  minio-data:
