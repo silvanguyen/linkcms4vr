@@ -1,12 +1,12 @@
-# Tiến độ CMS4VR: 0/13 module
+# Tiến độ CMS4VR: 1/13 module
 
 > File tự sinh bởi `scripts/module.mjs`. Không sửa tay.
 
-**Có thể chạy ngay:** chưa có, chờ module đang làm hoàn tất
+**Có thể chạy ngay:** M01 Nền tảng và đăng nhập
 
 | Mã | Module | Trạng thái | Phụ thuộc | Cỡ | Cập nhật |
 |---|---|---|---|---|---|
-| M00 | [Kiến trúc và hợp đồng](docs/plan/M00-architecture.md) | 🟡 Chờ duyệt | - | M | 2026-12-28 |
+| M00 | [Kiến trúc và hợp đồng](docs/plan/M00-architecture.md) | ✅ Xong | - | M | 2026-12-28 |
 | M01 | [Nền tảng và đăng nhập](docs/plan/M01-foundation.md) | ⬜ Chờ | M00 | L | - |
 | M02 | [Media Library và xử lý panorama](docs/plan/M02-media.md) | ⬜ Chờ | M01 | L | - |
 | M03 | [KRPano Engine sinh XML](docs/plan/M03-krpano-engine.md) | ⬜ Chờ | M01 | M | - |
@@ -22,7 +22,7 @@
 
 ```mermaid
 flowchart LR
-  M00["M00 Kiến trúc và hợp đồng"]:::review
+  M00["M00 Kiến trúc và hợp đồng"]:::done
   M01["M01 Nền tảng và đăng nhập"]:::todo
   M02["M02 Media Library và xử lý panorama"]:::todo
   M03["M03 KRPano Engine sinh XML"]:::todo

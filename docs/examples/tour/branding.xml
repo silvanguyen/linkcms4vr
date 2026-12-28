@@ -1,0 +1,4 @@
+<krpano>
+	<layer name="cms_brand" url="assets/brand.png" keep="true" align="righttop" x="16" y="16" height="32" width="prop"
+		zorder="9999" onclick="openurl('https://example.com', _blank);" />
+</krpano>

@@ -19,7 +19,8 @@ Thư viện TypeScript thuần: `TourDocument` → bộ file XML KRPano. Không 
 
 ## Công việc
 1. Bộ dựng XML có kiểu, escape đúng cho thuộc tính và CDATA, thụt lề ổn định, output xác định (cùng input ra cùng output).
-2. `buildTour(doc, options)` trả về danh sách file `{path, content}`: `tour.xml`, scenes, i18n, include skin và plugin.
+2. `buildTour(doc, options)` trả về danh sách file `{path, content}`: `index.xml`, `tour.xml`, `branding.xml`, `data.json`, theo
+   bảng file và quy tắc an toàn ở `docs/KRPANO.md` mục 7. `tour.xml` không include skin; `index.xml` làm việc đó.
    Chế độ `preview` và `publish` chỉ khác nhau ở đường dẫn asset.
 3. Scene: ảnh sphere, cube, multires theo dữ liệu từ `makepano`; view (`hlookat`, `vlookat`, `fov`, giới hạn), thumbnail, preview.
 4. Hotspot: image, text, polygon (`<point>`), video, audio; `ath/atv`, scale, alpha, rotate, distorted, edge, tooltip, style.

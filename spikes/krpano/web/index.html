@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spike KRPano</title>
+<style>
+  body { margin: 0; font: 14px sans-serif; display: flex; flex-direction: column; height: 100vh }
+  header { padding: 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
+  #pano { flex: 1; min-height: 0 }
+  output { font-family: monospace }
+</style>
+<header>
+  <button id="scene_lobby">Scene Lobby</button>
+  <button id="scene_pool">Scene Pool</button>
+  <button id="add">Thêm hotspot (rồi kéo)</button>
+  <button id="skin">Đổi skin</button>
+  <output id="status">đang tải…</output>
+</header>
+<div id="pano"></div>
+<script src="editor.js"></script>
+</html>

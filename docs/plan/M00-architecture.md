@@ -3,7 +3,7 @@ id: M00
 title: Kiến trúc và hợp đồng
 deps: []
 size: M
-status: review
+status: done
 updated: 2026-12-28
 ---
 

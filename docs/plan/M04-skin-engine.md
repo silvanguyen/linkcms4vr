@@ -24,7 +24,8 @@ Module Skin độc lập, **phần quan trọng nhất của dự án**: thêm, 
 3. `resolveSkin(skin, overrides)` trả về danh sách file để engine publish dùng; tham số đi vào XML qua `<skin_settings>`
    và vào CSS qua biến CSS. Giá trị sai kiểu bị từ chối.
    Tham số do Client nhập nên không được là mã: không nhận CSS, HTML, JS hay action KRPano tự do.
-4. Giao diện runtime cho skin (JS): lấy danh sách scene, menu, ngôn ngữ; mở popup, gallery, form; nghe sự kiện đổi scene.
+Tuân quy ước `skin_root` và tiền tố `skin_` ở `docs/KRPANO.md` mục 4.
+4. Giao diện runtime cho skin (JS, `docs/CONTRACTS.md` mục 8): lấy danh sách scene, menu, ngôn ngữ; mở popup, gallery, form; nghe sự kiện đổi scene.
    Skin chỉ dùng giao diện này. Ghi rõ trong tài liệu.
 5. API: danh sách, tạo mới, clone, sửa file, lưu phiên bản và khôi phục, nhập/xuất ZIP (chống zip-slip, giới hạn dung lượng).
    Skin có sẵn chỉ đọc, muốn sửa phải clone. Chỉ Admin trở lên được đọc và sửa mã, clone, nhập/xuất.
