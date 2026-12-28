@@ -24,7 +24,7 @@ flowchart LR
 | `apps/admin` | Giao diện quản trị; chỉ gọi REST, không tự đọc database |
 | `apps/api` | Xác thực, phân quyền, nghiệp vụ |
 | worker | Entry point thứ hai của `apps/api`: makepano, publish, gửi email/webhook, tổng hợp số liệu. Tách process để không chặn API |
-| `apps/viewer` | Server nhỏ: preview, tour đã publish, kiểm mật khẩu, phục vụ viewer KRPano đã protect |
+| `apps/viewer` | Server nhỏ: preview, tour đã publish, phục vụ viewer KRPano đã protect |
 | `packages/contracts` | Zod schema và kiểu dùng chung |
 | `packages/db` | Prisma và lớp truy cập tự lọc theo organization |
 | `packages/krpano-engine` | `TourDocument` → XML; nơi duy nhất sinh XML |
@@ -112,13 +112,11 @@ Mỗi endpoint mới có test chéo tổ chức.
 
 ## 7. Hosting License và bảo vệ tour
 
-- `selfService`: viewer `protect -domain -nolu -noex`, logo nhà cung cấp do engine chèn cuối, không ZIP, không đưa lên hạ tầng khách.
+- `selfService`: viewer `protect -domain -noex`, logo nhà cung cấp do engine chèn cuối, không ZIP, không đưa lên hạ tầng khách.
 - License: đăng ký cho `krpanotools` trên server lúc triển khai (từ biến môi trường hay file mount), không nằm trong image,
   log, database. Cú pháp `register` tra ở /docu/tools/ khi làm M12.
 - DOM overlay của skin (`skin.css/js`) nằm trên canvas nên **có thể** che logo hay context menu. Skin chính thức phải chừa
   góc logo và chỉ phủ toàn màn hình bằng hộp thoại đóng được; Client không sửa được mã. Overlay không hiện trong chế độ VR.
-- Tour có mật khẩu: viewer kiểm mật khẩu rồi cấp token ký **nằm trong đường dẫn** (`/t/:slug/s/<token>/...`), vì cookie bên thứ ba
-  trong iframe bị Safari và nhiều trình duyệt chặn.
 
 ## 8. Phản biện yêu cầu gốc và kế hoạch
 
@@ -128,7 +126,6 @@ Mỗi endpoint mới có test chéo tổ chức.
 | "Skin HTML/CSS/JS" | KRPano layer không style được bằng CSS tùy ý | `skin.xml` cho điều khiển trong canvas; DOM overlay cho gallery, panel, form |
 | "Sửa XML trực tiếp" | Sửa đè output sẽ mất khi sinh lại | Chỉ chèn thêm ở điểm cố định |
 | Cloudinary | Thêm một tích hợp chưa cần | Sau, qua storage adapter |
-| Cookie cho tour mật khẩu | Hỏng trong iframe khác site | Token trong đường dẫn |
 | Publish chép cả tile | Tốn gấp bội dung lượng | Tile dùng chung theo media |
 | Protect demo để thử | Bản demo không chặn gì | Test khóa domain cần máy có license |
 | pg-boss thay Redis | Hợp lý với tải dự kiến | Giữ |
@@ -141,11 +138,9 @@ Mỗi endpoint mới có test chéo tổ chức.
 - Viewer production dùng domain đăng ký riêng, khác domain admin.
 - XML của tour `selfService` được mã hóa khóa riêng khi publish.
 - Server production là VPS Linux, có `krpanotools` bản Linux.
-
-Còn chờ (đang là đề xuất, M09 chưa được làm theo cho tới khi chốt):
-
-- Viewer production protect thêm `-nolu -noex`.
-- Cách nhớ mật khẩu tour. Đề xuất token trong đường dẫn (mục 7) **chưa được chấp nhận**.
+- Viewer production protect với `-domain` và `-noex`, **không** dùng `-nolu`. Hệ quả: người tải được file tour về vẫn chạy
+  được trên `localhost` của máy họ.
+- Không làm tính năng mật khẩu cho tour.
 
 ### Câu hỏi gửi krpano GmbH (trước khi mở cho khách)
 
@@ -179,7 +174,8 @@ Còn chờ (đang là đề xuất, M09 chưa được làm theo cho tới khi c
 | Ba skin mẫu | M04 (Minimal Clean), M08 (Modern Hotel, Luxury Resort) |
 | Gallery phòng, tiện ích; hotspot thông tin phòng | M10 |
 | Đa ngôn ngữ vi/en, mở rộng được | M03, M10 |
-| SEO, password tour | M09 |
+| SEO | M09 |
+| Password bảo vệ tour ("nếu cần") | Bỏ, người dùng quyết định ngày 2026-12-28 |
 | Analytics | M11 |
 | Media library, local và S3 | M02 |
 | Cloudinary | Hoãn: thiết kế adapter ở M02, ghi ở M12 |

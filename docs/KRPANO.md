@@ -80,12 +80,12 @@ Trên máy chưa đăng ký license thì chưa kiểm chứng được gì.
 
 Iframe từ `other.test` nhúng viewer trên `allowed.test`: chạy (trừ `-noee`).
 
-**Chọn cho publish:** `-domain=<host viewer> -nolu -noex`
+**Chọn cho publish:** `-domain=<host viewer> -noex` (`-noex` mới thử cùng `-nolu -noep`, M09 thử lại riêng)
 
 | Cờ | Dùng? | Lý do |
 |---|---|---|
 | `-domain` | có | bắt buộc theo Hosting License. Bao luôn mọi subdomain: không để khách kiểm soát subdomain |
-| `-nolu` | có (production) | không có thì tải tour về chạy trên localhost được |
+| `-nolu` | không (người dùng quyết định) | hệ quả: tour tải về vẫn chạy được trên localhost |
 | `-noex` | có | XML và plugin chỉ từ cùng domain; tile và XML phải phục vụ cùng host với viewer |
 | `-noee` | không | khách phải nhúng được bằng iframe |
 | `-nojs` | không | skin, analytics và editor cần JS API |
@@ -93,7 +93,7 @@ Iframe từ `other.test` nhúng viewer trên `allowed.test`: chạy (trừ `-noe
 | `-pxml` | không | preview nạp XML không mã hóa và XML từ chuỗi |
 | `-bf` | không | cần Branding Free License |
 
-Dev và CI: dùng `viewer/krpano.js` (có watermark demo) hoặc protect không `-nolu`. Viewer sinh ra chứa license của
+Dev và CI: dùng `viewer/krpano.js` (có watermark demo) hoặc bản protect. Viewer sinh ra chứa license của
 công ty: sinh một lần khi triển khai, nằm ngoài git, không ghi log.
 
 ## 6. `krpanotools encrypt`

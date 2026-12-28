@@ -186,7 +186,7 @@ Thứ tự ghép giá trị: `default` trong manifest → `project.skinParams`. 
 | M06 | CRUD `/categories`, `/menus`; `PUT /menus/:id/items` (cả cây) |
 | M07 | CRUD `/scenes/:sceneId/hotspots`, `PUT /scenes/:sceneId/hotspots/batch`; CRUD `/projects/:id/hotspot-styles` |
 | M08 | dùng API của M04, M05 |
-| M09 | `POST /projects/:id/publish`, `GET /projects/:id/versions`, `POST /projects/:id/versions/:v/activate`, `.../restore-draft`, `DELETE .../:v`, `GET .../:v/export.zip`; `PUT /projects/:id/access` (mật khẩu, domain nhúng) |
+| M09 | `POST /projects/:id/publish`, `GET /projects/:id/versions`, `POST /projects/:id/versions/:v/activate`, `.../restore-draft`, `DELETE .../:v`, `GET .../:v/export.zip`; `PUT /projects/:id/access` (domain nhúng) |
 | M10 | CRUD `/projects/:id/rooms`, `/projects/:id/forms`; `GET/PATCH /leads`, `GET /leads/export.csv`; công khai `POST /public/tours/:slug/leads` |
 | M11 | công khai `POST /public/events`; `GET /analytics/overview`, `GET /analytics/projects/:id` |
 
