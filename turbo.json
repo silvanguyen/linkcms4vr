@@ -1,13 +1,62 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "envMode": "loose",
-  "globalDependencies": [".env", "tsconfig.base.json", "eslint.config.mjs"],
-  "globalEnv": ["ADMIN_PORT", "API_PORT", "VIEWER_PORT", "DATABASE_URL", "API_URL", "ADMIN_URL", "VIEWER_URL"],
+  "globalDependencies": [
+    ".env",
+    "tsconfig.base.json",
+    "eslint.config.mjs"
+  ],
+  "globalEnv": [
+    "ADMIN_PORT",
+    "API_PORT",
+    "VIEWER_PORT",
+    "DATABASE_URL",
+    "API_URL",
+    "ADMIN_URL",
+    "VIEWER_URL"
+  ],
   "tasks": {
-    "build": { "dependsOn": ["^build"], "outputs": ["dist/**", ".next/**", "!.next/cache/**"] },
-    "typecheck": { "dependsOn": ["^build"] },
-    "lint": { "dependsOn": ["^build"] },
-    "test": { "dependsOn": ["^build"] },
-    "dev": { "dependsOn": ["^build"], "cache": false, "persistent": true }
+    "generate": {
+      "outputs": [
+        "src/generated/**"
+      ]
+    },
+    "build": {
+      "dependsOn": [
+        "^build",
+        "generate"
+      ],
+      "outputs": [
+        "dist/**",
+        ".next/**",
+        "!.next/cache/**"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "^build",
+        "generate"
+      ]
+    },
+    "lint": {
+      "dependsOn": [
+        "^build",
+        "generate"
+      ]
+    },
+    "test": {
+      "dependsOn": [
+        "^build",
+        "generate"
+      ]
+    },
+    "dev": {
+      "dependsOn": [
+        "^build",
+        "generate"
+      ],
+      "cache": false,
+      "persistent": true
+    }
   }
 }
