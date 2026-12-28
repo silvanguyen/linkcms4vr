@@ -3,8 +3,8 @@ id: M03
 title: KRPano Engine sinh XML
 deps: [M01]
 size: M
-status: todo
-updated:
+status: doing
+updated: 2026-12-28
 ---
 
 # M03: KRPano Engine sinh XML
