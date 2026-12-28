@@ -1,13 +1,13 @@
-# Tiến độ CMS4VR: 1/13 module
+# Tiến độ CMS4VR: 2/13 module
 
 > File tự sinh bởi `scripts/module.mjs`. Không sửa tay.
 
-**Có thể chạy ngay:** chưa có, chờ module đang làm hoàn tất
+**Có thể chạy ngay:** M02 Media Library và xử lý panorama · M03 KRPano Engine sinh XML · M04 Skin Engine
 
 | Mã | Module | Trạng thái | Phụ thuộc | Cỡ | Cập nhật |
 |---|---|---|---|---|---|
 | M00 | [Kiến trúc và hợp đồng](docs/plan/M00-architecture.md) | ✅ Xong | - | M | 2026-12-28 |
-| M01 | [Nền tảng và đăng nhập](docs/plan/M01-foundation.md) | 🟡 Chờ duyệt | M00 | L | 2026-12-28 |
+| M01 | [Nền tảng và đăng nhập](docs/plan/M01-foundation.md) | ✅ Xong | M00 | L | 2026-12-28 |
 | M02 | [Media Library và xử lý panorama](docs/plan/M02-media.md) | ⬜ Chờ | M01 | L | - |
 | M03 | [KRPano Engine sinh XML](docs/plan/M03-krpano-engine.md) | ⬜ Chờ | M01 | M | - |
 | M04 | [Skin Engine](docs/plan/M04-skin-engine.md) | ⬜ Chờ | M01 | L | - |
@@ -23,7 +23,7 @@
 ```mermaid
 flowchart LR
   M00["M00 Kiến trúc và hợp đồng"]:::done
-  M01["M01 Nền tảng và đăng nhập"]:::review
+  M01["M01 Nền tảng và đăng nhập"]:::done
   M02["M02 Media Library và xử lý panorama"]:::todo
   M03["M03 KRPano Engine sinh XML"]:::todo
   M04["M04 Skin Engine"]:::todo
