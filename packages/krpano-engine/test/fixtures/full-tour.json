@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "0f6c1e2a-0000-4000-8000-000000000001",
+    "slug": "full-tour",
+    "title": {
+      "vi": "Tour đầy đủ",
+      "en": "Full tour"
+    },
+    "description": {
+      "vi": "",
+      "en": ""
+    },
+    "selfService": true,
+    "defaultLocale": "vi",
+    "locales": [
+      "vi",
+      "en",
+      "zh-TW"
+    ],
+    "startSceneId": "5ce00000-0000-4000-8000-000000000001",
+    "branding": {
+      "logoUrl": "assets/brand.png",
+      "href": "https://example.com/?a=1&b=2",
+      "position": "top-right"
+    }
+  },
+  "scenes": [
+    {
+      "id": "5ce00000-0000-4000-8000-000000000001",
+      "name": {
+        "vi": "Sảnh \"chính\"",
+        "en": "Lobby",
+        "zh-TW": "大廳"
+      },
+      "categoryIds": [],
+      "thumbUrl": "media/lobby/thumb.png",
+      "previewUrl": "media/lobby/preview.png",
+      "image": {
+        "type": "cube",
+        "url": "media/lobby/%s/l%l/%v/l%l_%s_%v_%h.png",
+        "multires": "512,640,1280"
+      },
+      "view": {
+        "hlookat": 0,
+        "vlookat": 0,
+        "fov": 100,
+        "fovmin": 70,
+        "fovmax": 140
+      },
+      "mapPosition": {
+        "lat": 12.25,
+        "lng": 109.19,
+        "heading": 45
+      },
+      "hotspots": [
+        {
+          "id": "a0000000-0000-4000-8000-000000000001",
+          "type": "image",
+          "ath": 20,
+          "atv": 8,
+          "edge": "bottom",
+          "animation": "pulse",
+          "hoverScale": 1.2,
+          "tooltip": {
+            "vi": "Ra hồ bơi",
+            "en": "To the pool"
+          },
+          "action": {
+            "type": "loadScene",
+            "sceneId": "5ce00000-0000-4000-8000-000000000002",
+            "transition": "slide",
+            "view": {
+              "hlookat": 90,
+              "vlookat": -5,
+              "fov": 80
+            }
+          }
+        },
+        {
+          "id": "a0000000-0000-4000-8000-000000000002",
+          "type": "image",
+          "styleId": "57000000-0000-4000-8000-000000000001",
+          "ath": -20,
+          "atv": 8,
+          "scale": 0.5,
+          "alpha": 0.8,
+          "rotate": 15,
+          "distorted": true,
+          "iconUrl": "media/icons/info.png",
+          "width": 64,
+          "height": 64,
+          "action": {
+            "type": "openInfo",
+            "title": {
+              "vi": "Lễ tân",
+              "en": "Reception"
+            },
+            "body": {
+              "vi": "<p>Phục vụ 24/7</p>",
+              "en": "<p>Open 24/7</p>"
+            }
+          },
+          "onOver": {
+            "type": "openPopup",
+            "url": "https://example.com/over"
+          },
+          "onOut": {
+            "type": "loadScene",
+            "sceneId": "5ce00000-0000-4000-8000-000000000003",
+            "transition": "none"
+          }
+        },
+        {
+          "id": "a0000000-0000-4000-8000-000000000003",
+          "type": "text",
+          "ath": -25,
+          "atv": 0,
+          "text": {
+            "vi": "Quầy lễ tân <24h>",
+            "en": "Reception <24h>"
+          },
+          "textStyle": {
+            "color": "#ffcc00",
+            "fontSize": 18,
+            "background": "#112233"
+          },
+          "action": {
+            "type": "openUrl",
+            "url": "tel:+84900000000",
+            "target": "_top"
+          }
+        },
+        {
+          "id": "a0000000-0000-4000-8000-000000000004",
+          "type": "polygon",
+          "ath": 0,
+          "atv": 20,
+          "points": [
+            {
+              "ath": -10,
+              "atv": 15
+            },
+            {
+              "ath": 10,
+              "atv": 15
+            },
+            {
+              "ath": 10,
+              "atv": 28
+            },
+            {
+              "ath": -10,
+              "atv": 28
+            }
+          ],
+          "fill": {
+            "color": "#D4AF37",
+            "alpha": 0.25
+          },
+          "border": {
+            "color": "#D4AF37",
+            "alpha": 1,
+            "width": 2
+          },
+          "action": {
+            "type": "openForm",
+            "form": "booking"
+          }
+        },
+        {
+          "id": "a0000000-0000-4000-8000-000000000005",
+          "type": "video",
+          "ath": 45,
+          "atv": -5,
+          "distorted": true,
+          "videoUrl": "media/intro.mp4",
+          "posterUrl": "media/intro.png",
+          "width": 480,
+          "height": 270,
+          "autoplay": false,
+          "loop": true
+        },
+        {
+          "id": "a0000000-0000-4000-8000-000000000006",
+          "type": "audio",
+          "ath": -50,
+          "atv": 5,
+          "audioUrl": "media/welcome.mp3",
+          "loop": false,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "id": "5ce00000-0000-4000-8000-000000000002",
+      "name": {
+        "vi": "Hồ bơi",
+        "en": "Pool"
+      },
+      "categoryIds": [],
+      "thumbUrl": "media/pool/thumb.png",
+      "image": {
+        "type": "cube",
+        "url": "media/pool/%s.png"
+      },
+      "view": {
+        "hlookat": 90,
+        "vlookat": 0,
+        "fov": 100,
+        "vlookatmin": -60,
+        "vlookatmax": 60
+      },
+      "mapPosition": {
+        "lat": 12.251,
+        "lng": 109.191
+      },
+      "hotspots": [
+        {
+          "id": "a0000000-0000-4000-8000-000000000007",
+          "type": "image",
+          "ath": 90,
+          "atv": 8,
+          "action": {
+            "type": "loadScene",
+            "sceneId": "5ce00000-0000-4000-8000-000000000001",
+            "transition": "zoom"
+          }
+        },
+        {
+          "id": "a0000000-0000-4000-8000-000000000008",
+          "type": "image",
+          "ath": 60,
+          "atv": 0,
+          "action": {
+            "type": "openGallery",
+            "items": [
+              {
+                "type": "image",
+                "url": "media/g1.png",
+                "thumbUrl": "media/g1t.png"
+              }
+            ]
+          },
+          "advancedXmlAttributes": {
+            "scale.mobile": "0.7",
+            "zoom": "true"
+          }
+        }
+      ],
+      "advancedXml": "<!-- XML của admin -->\n<hotspot name=\"admin_spot\" type=\"text\" text=\"Admin\" ath=\"100\" atv=\"0\" />\n<view distortion=\"0.1\" />"
+    },
+    {
+      "id": "5ce00000-0000-4000-8000-000000000003",
+      "name": {
+        "vi": "Phòng",
+        "en": ""
+      },
+      "categoryIds": [],
+      "thumbUrl": "media/room/thumb.png",
+      "image": {
+        "type": "sphere",
+        "url": "media/room/pano.png"
+      },
+      "view": {
+        "hlookat": 0,
+        "vlookat": 0,
+        "fov": 90
+      },
+      "hotspots": []
+    }
+  ],
+  "menu": [
+    {
+      "id": "3e000000-0000-4000-8000-000000000001",
+      "label": {
+        "vi": "Tham quan",
+        "en": "Explore"
+      },
+      "action": null,
+      "children": [
+        {
+          "id": "3e000000-0000-4000-8000-000000000002",
+          "label": {
+            "vi": "Hồ bơi",
+            "en": "Pool"
+          },
+          "action": {
+            "type": "loadScene",
+            "sceneId": "5ce00000-0000-4000-8000-000000000002"
+          },
+          "children": []
+        }
+      ]
+    }
+  ],
+  "skin": {
+    "skinId": "51000000-0000-4000-8000-000000000001",
+    "versionId": "51000000-0000-4000-8000-000000000002",
+    "params": {}
+  },
+  "hotspotStyles": [
+    {
+      "id": "57000000-0000-4000-8000-000000000001",
+      "name": "Mũi tên",
+      "iconUrl": "media/icons/arrow.png",
+      "scale": 0.8,
+      "edge": "bottom",
+      "distorted": false,
+      "animation": "bounce"
+    }
+  ],
+  "rooms": [],
+  "plugins": {
+    "gyro": true,
+    "webvr": true,
+    "radar": true,
+    "map": {
+      "provider": "openstreetmap"
+    }
+  },
+  "advancedXml": "<contextmenu><item name=\"help\" caption=\"Trợ giúp\" /></contextmenu>"
+}

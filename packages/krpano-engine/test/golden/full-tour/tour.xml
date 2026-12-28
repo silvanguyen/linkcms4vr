@@ -1,0 +1,67 @@
+<krpano>
+	<languages name="vi" t_a0000000000040008000000000000001="Ra hồ bơi" h_a0000000000040008000000000000003="Quầy lễ tân &amp;#60;24h&amp;#62;" s_5ce00000000040008000000000000001="Sảnh &amp;#34;chính&amp;#34;" s_5ce00000000040008000000000000002="Hồ bơi" s_5ce00000000040008000000000000003="Phòng" />
+	<languages name="en" t_a0000000000040008000000000000001="To the pool" h_a0000000000040008000000000000003="Reception &amp;#60;24h&amp;#62;" s_5ce00000000040008000000000000001="Lobby" s_5ce00000000040008000000000000002="Pool" s_5ce00000000040008000000000000003="Phòng" />
+	<languages name="zh_tw" t_a0000000000040008000000000000001="Ra hồ bơi" h_a0000000000040008000000000000003="Quầy lễ tân &amp;#60;24h&amp;#62;" s_5ce00000000040008000000000000001="大廳" s_5ce00000000040008000000000000002="Hồ bơi" s_5ce00000000040008000000000000003="Phòng" />
+	<cms_features gyro="true" webvr="true" radar="true" map="true" />
+	<plugin name="soundinterface" url="%VIEWER%/plugins/soundinterface.js" preload="true" keep="true" />
+	<action name="cms_toggle_audio" scope="local" args="loop, volume">
+		copy(id, caller.name);
+		copy(file, caller.cms_audiourl);
+		if(sound[get(id)] AND sound[get(id)].paused === false,
+			stopsound(get(id));
+		  ,
+			playsound(get(id), get(file), get(loop), get(volume));
+		);
+	</action>
+	<plugin name="cms_gyro" api="gyro" keep="true" url="%VIEWER%/plugins/gyro2.js" enabled="false" />
+	<include url="%VIEWER%/plugins/webvr.xml" />
+	<layer name="webvr_enterbutton" visible="false" />
+	<style name="cms_radar" url="%VIEWER%/plugins/radar.js" headingoffset="0" />
+	<include url="%VIEWER%/plugins/krpanomaps.xml" />
+	<layer name="cms_map" style="krpanomaps" keep="true" visible="false" align="rightbottom" width="320" height="220" lat="12.25" lng="109.19" zoom="16" onmapready="set(layer[cms_map].cms_ready, true); cms_sync_map();">
+		<radar visible="true" headingoffset="0" />
+		<spot name="scene_5ce00000000040008000000000000001" lat="12.25" lng="109.19" heading="45" onclick="loadscene(scene_5ce00000000040008000000000000001, null, MERGE, BLEND(0.5));" />
+		<spot name="scene_5ce00000000040008000000000000002" lat="12.251" lng="109.191" heading="0" onclick="loadscene(scene_5ce00000000040008000000000000002, null, MERGE, BLEND(0.5));" />
+	</layer>
+	<action name="cms_sync_map">
+		if(layer[cms_map].cms_ready AND layer[cms_map].spot[get(xml.scene)], layer[cms_map].activatespot(get(xml.scene)));
+	</action>
+	<events name="cms_map_events" keep="true" onnewscene="cms_sync_map();" />
+	<style name="cms_hotspot_default" url="assets/hotspot.png" edge="center" />
+	<style name="cms_style_57000000000040008000000000000001" url="media/icons/arrow.png" scale="0.8" edge="bottom" distorted="false" cms_animation="bounce" />
+	<scene name="scene_5ce00000000040008000000000000001" title="link:language:translate(s_5ce00000000040008000000000000001)" thumburl="media/lobby/thumb.png" cms_lat="12.25" cms_lng="109.19" cms_heading="45">
+		<view hlookat="0" vlookat="0" fovtype="MFOV" fov="100" fovmin="70" fovmax="140" limitview="auto" />
+		<preview url="media/lobby/preview.png" />
+		<image>
+			<cube url="media/lobby/%s/l%l/%v/l%l_%s_%v_%h.png" multires="512,640,1280" />
+		</image>
+		<hotspot name="hs_a0000000000040008000000000000001" style="cms_hotspot_default" ath="20" atv="8" edge="bottom" tooltip="link:language:translate(t_a0000000000040008000000000000001)" cms_animation="pulse" onclick="loadscene(scene_5ce00000000040008000000000000002, null, MERGE, SLIDEBLEND(0.5, 0, 0.2)); lookat(90, -5, 80);" onover="tween(scale, 1.2, 0.2);" onout="tween(scale, 1, 0.2);" />
+		<hotspot name="hs_a0000000000040008000000000000002" style="cms_hotspot_default|cms_style_57000000000040008000000000000001" url="media/icons/info.png" width="64" height="64" ath="-20" atv="8" scale="0.5" rotate="15" distorted="true" alpha="0.8" onclick="js(cms4vr.hotspot(get(name)));" onover="js(cms4vr.hotspot(get(name), 'over'));" onout="loadscene(scene_5ce00000000040008000000000000003, null, MERGE, NOBLEND);" />
+		<hotspot name="hs_a0000000000040008000000000000003" type="text" text="link:language:translate(h_a0000000000040008000000000000003)" css="color:#FFCC00; font-size:18px;" bgcolor="0x112233" bgalpha="0.6" padding="6 10" ath="-25" atv="0" onclick="js(cms4vr.hotspot(get(name)));" />
+		<hotspot name="hs_a0000000000040008000000000000004" fillcolor="0xD4AF37" fillalpha="0.25" bordercolor="0xD4AF37" borderalpha="1" borderwidth="2" onclick="js(cms4vr.hotspot(get(name)));">
+			<point ath="-10" atv="15" />
+			<point ath="10" atv="15" />
+			<point ath="10" atv="28" />
+			<point ath="-10" atv="28" />
+		</hotspot>
+		<hotspot name="hs_a0000000000040008000000000000005" url="%VIEWER%/plugins/videoplayer.js" videourl="media/intro.mp4" posterurl="media/intro.png" width="480" height="270" pausedonstart="true" loop="true" ath="45" atv="-5" distorted="true" onclick="togglepause();" />
+		<hotspot name="hs_a0000000000040008000000000000006" style="cms_hotspot_default" cms_audiourl="media/welcome.mp3" ath="-50" atv="5" onclick="cms_toggle_audio(false, 0.8);" />
+	</scene>
+	<scene name="scene_5ce00000000040008000000000000002" title="link:language:translate(s_5ce00000000040008000000000000002)" thumburl="media/pool/thumb.png" cms_lat="12.251" cms_lng="109.191">
+		<view hlookat="90" vlookat="0" fovtype="MFOV" fov="100" vlookatmin="-60" vlookatmax="60" limitview="auto" />
+		<image>
+			<cube url="media/pool/%s.png" />
+		</image>
+		<hotspot name="hs_a0000000000040008000000000000007" style="cms_hotspot_default" ath="90" atv="8" onclick="loadscene(scene_5ce00000000040008000000000000001, null, MERGE, ZOOMBLEND(0.8, 2));" />
+		<hotspot name="hs_a0000000000040008000000000000008" style="cms_hotspot_default" ath="60" atv="0" onclick="js(cms4vr.hotspot(get(name)));" scale.mobile="0.7" zoom="true" />
+<!-- XML của admin -->
+<hotspot name="admin_spot" type="text" text="Admin" ath="100" atv="0" />
+<view distortion="0.1" />
+	</scene>
+	<scene name="scene_5ce00000000040008000000000000003" title="link:language:translate(s_5ce00000000040008000000000000003)" thumburl="media/room/thumb.png">
+		<view hlookat="0" vlookat="0" fovtype="MFOV" fov="90" limitview="auto" />
+		<image>
+			<sphere url="media/room/pano.png" />
+		</image>
+	</scene>
+</krpano>

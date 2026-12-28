@@ -9,7 +9,14 @@
     "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "check:viewer": "node scripts/check-viewer.mjs"
   },
-  "dependencies": {"@cms4vr/contracts": "workspace:*"}
+  "dependencies": {
+    "@cms4vr/contracts": "workspace:*",
+    "saxes": "^6.0.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.43.1"
+  }
 }

@@ -1,4 +1,4 @@
-# Tiến độ CMS4VR: 2/13 module
+# Tiến độ CMS4VR: 3/13 module
 
 > File tự sinh bởi `scripts/module.mjs`. Không sửa tay.
 
@@ -9,7 +9,7 @@
 | M00 | [Kiến trúc và hợp đồng](docs/plan/M00-architecture.md) | ✅ Xong | - | M | 2026-12-28 |
 | M01 | [Nền tảng và đăng nhập](docs/plan/M01-foundation.md) | ✅ Xong | M00 | L | 2026-12-28 |
 | M02 | [Media Library và xử lý panorama](docs/plan/M02-media.md) | ⬜ Chờ | M01 | L | - |
-| M03 | [KRPano Engine sinh XML](docs/plan/M03-krpano-engine.md) | 🟡 Chờ duyệt | M01 | M | 2026-12-28 |
+| M03 | [KRPano Engine sinh XML](docs/plan/M03-krpano-engine.md) | ✅ Xong | M01 | M | 2026-12-28 |
 | M04 | [Skin Engine](docs/plan/M04-skin-engine.md) | ⬜ Chờ | M01 | L | - |
 | M05 | [Project, Panorama và Preview](docs/plan/M05-projects.md) | ⬜ Chờ | M02, M03, M04 | L | - |
 | M06 | [Danh mục và Menu](docs/plan/M06-menus.md) | ⬜ Chờ | M05 | S | - |
@@ -25,7 +25,7 @@ flowchart LR
   M00["M00 Kiến trúc và hợp đồng"]:::done
   M01["M01 Nền tảng và đăng nhập"]:::done
   M02["M02 Media Library và xử lý panorama"]:::todo
-  M03["M03 KRPano Engine sinh XML"]:::review
+  M03["M03 KRPano Engine sinh XML"]:::done
   M04["M04 Skin Engine"]:::todo
   M05["M05 Project, Panorama và Preview"]:::todo
   M06["M06 Danh mục và Menu"]:::todo

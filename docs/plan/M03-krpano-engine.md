@@ -3,7 +3,7 @@ id: M03
 title: KRPano Engine sinh XML
 deps: [M01]
 size: M
-status: review
+status: done
 updated: 2026-12-28
 ---
 

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "0f6c1e2a-0000-4000-8000-000000000001",
+    "slug": "sunrise-resort",
+    "title": {
+      "vi": "Khu nghỉ Sunrise",
+      "en": "Sunrise Resort"
+    },
+    "description": {
+      "vi": "Tham quan 360°",
+      "en": "360° tour"
+    },
+    "defaultLocale": "vi",
+    "locales": [
+      "vi",
+      "en"
+    ],
+    "startSceneId": "5ce00000-0000-4000-8000-00000000000a"
+  },
+  "scenes": [
+    {
+      "id": "5ce00000-0000-4000-8000-00000000000a",
+      "xmlName": "scene_5ce0000000004000800000000000000a",
+      "name": {
+        "vi": "Sảnh \"chính\"",
+        "en": "Lobby"
+      },
+      "categoryIds": [],
+      "thumbUrl": "media/lobby/thumb.jpg"
+    },
+    {
+      "id": "5ce00000-0000-4000-8000-00000000000b",
+      "xmlName": "scene_5ce0000000004000800000000000000b",
+      "name": {
+        "vi": "Hồ bơi",
+        "en": "Pool"
+      },
+      "categoryIds": [],
+      "thumbUrl": "media/pool/thumb.jpg"
+    }
+  ],
+  "menu": [
+    {
+      "id": "3e000000-0000-4000-8000-000000000001",
+      "label": {
+        "vi": "Tham quan",
+        "en": "Explore"
+      },
+      "action": null,
+      "children": [
+        {
+          "id": "3e000000-0000-4000-8000-000000000002",
+          "label": {
+            "vi": "Hồ bơi",
+            "en": "Pool"
+          },
+          "action": {
+            "type": "loadScene",
+            "sceneId": "5ce00000-0000-4000-8000-00000000000b"
+          },
+          "children": []
+        }
+      ]
+    }
+  ],
+  "rooms": [],
+  "hotspots": {
+    "hs_a0000000000040008000000000000002": {
+      "action": {
+        "type": "openInfo",
+        "title": {
+          "vi": "Lễ tân",
+          "en": "Reception"
+        },
+        "body": {
+          "vi": "\u003cp>Phục vụ 24/7\u003c/p>",
+          "en": "\u003cp>Open 24/7\u003c/p>"
+        }
+      }
+    },
+    "hs_a0000000000040008000000000000003": {
+      "action": {
+        "type": "openForm",
+        "form": "booking"
+      }
+    }
+  },
+  "plugins": {
+    "gyro": true,
+    "webvr": false,
+    "radar": false,
+    "map": "none"
+  }
+}

@@ -1,0 +1,7 @@
+<krpano>
+	<style name="skin_button" type="text" bgcolor="0x1A1208" bgalpha="0.9" padding="8 14" css="color:#D4AF37;" />
+	<layer name="skin_root" type="container" keep="true" width="100%" height="100%" zorder="100" bgalpha="0" bgcapture="false">
+		<layer name="skin_close" style="skin_button" keep="true" align="righttop" x="16" y="64" text="Menu" />
+	</layer>
+	<action name="skin_intro" autorun="onstart">tween(layer[skin_close].alpha, 1, 0.5);</action>
+</krpano>

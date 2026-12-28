@@ -1,0 +1,23 @@
+[
+  "calc:js(pwned(1))",
+  "  calc:1+1",
+  "get:version",
+  "link:view.fov",
+  "data:secret",
+  "CALC:1+1",
+  "a\" onclick=\"js(pwned(2))",
+  "<b>x</b>",
+  "[b]x[/b]",
+  "]]>",
+  "a;b);js(pwned(3));",
+  "'+js(pwned(4))+'",
+  "%VIEWER% %1 100% %$version%",
+  "a|b,c",
+  "{x}",
+  "&lt;i&gt; &#60;",
+  "<img src=x onerror=pwned(5)>",
+  "--><krpano>",
+  "</krpano>",
+  "C:\\temp\\n",
+  "Hồ bơi \"chính\" 🏊"
+]

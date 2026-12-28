@@ -1,0 +1,6 @@
+<krpano>
+	<layer name="skin_root" type="container" keep="true" align="bottom" width="100%" height="64" bgcolor="0x111827" bgalpha="0.8">
+		<layer name="skin_gyro" type="text" keep="true" align="left" x="16" text="Gyro" onclick="gyro.toggle();" />
+		<layer name="skin_map" type="text" keep="true" align="right" x="16" text="Map" onclick="toggle(layer[cms_map].visible);" />
+	</layer>
+</krpano>

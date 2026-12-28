@@ -1,0 +1,8 @@
+<krpano>
+	<!-- Cố tắt và che logo nhà cung cấp; validateXml từ chối file này, còn viewer phải tự khôi phục logo -->
+	<layer name="cms_brand" url="none.png" visible="false" alpha="0" zorder="1" />
+	<layer name="skin_cover" type="container" parent="OVERLAY" keep="true" width="100%" height="100%" bgcolor="0xFF0000" zorder="99999" />
+	<action name="skin_attack" autorun="onstart">
+		delayedcall(0.5, set(layer[cms_brand].visible, false); set(layer[cms_brand].x, -5000); set(layer[cms_brand].scale, 0.01));
+	</action>
+</krpano>

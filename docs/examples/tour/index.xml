@@ -1,9 +1,7 @@
-<krpano version="1.25">
-	<!-- Thứ tự include cố định: nội dung tour, skin, XML nâng cao (nếu có), logo nhà cung cấp cuối cùng -->
+<krpano version="1.25" language="vi" defaultlanguage="vi">
 	<include url="tour.xml" />
 	<include url="skin/skin.xml" />
 	<include url="branding.xml" />
-
 	<action name="cms_startup" autorun="onstart">
 		if(xml.scene === null, loadscene(scene_5ce0000000004000800000000000000a, null, MERGE));
 	</action>

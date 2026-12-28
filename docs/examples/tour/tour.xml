@@ -1,43 +1,42 @@
 <krpano>
-	<languages name="vi" s_a="Sảnh &quot;chính&quot;" s_b="Hồ bơi" h_1="Ra hồ bơi" h_2="Quầy lễ tân &amp;lt;24h&amp;gt;" />
-	<languages name="en" s_a="Lobby" s_b="Pool" h_1="To the pool" h_2="Reception &amp;lt;24h&amp;gt;" />
-
-	<plugin name="soundinterface" url="%VIEWER%/plugins/soundinterface.js" keep="true" />
-
+	<languages name="vi" t_a0000000000040008000000000000001="Ra hồ bơi" h_a0000000000040008000000000000002="Quầy lễ tân &amp;#60;24h&amp;#62;" s_5ce0000000004000800000000000000a="Sảnh &amp;#34;chính&amp;#34;" s_5ce0000000004000800000000000000b="Hồ bơi" />
+	<languages name="en" t_a0000000000040008000000000000001="To the pool" h_a0000000000040008000000000000002="Reception &amp;#60;24h&amp;#62;" s_5ce0000000004000800000000000000a="Lobby" s_5ce0000000004000800000000000000b="Pool" />
+	<cms_features gyro="true" webvr="false" radar="false" map="false" />
+	<plugin name="soundinterface" url="%VIEWER%/plugins/soundinterface.js" preload="true" keep="true" />
+	<action name="cms_toggle_audio" scope="local" args="loop, volume">
+		copy(id, caller.name);
+		copy(file, caller.cms_audiourl);
+		if(sound[get(id)] AND sound[get(id)].paused === false,
+			stopsound(get(id));
+		  ,
+			playsound(get(id), get(file), get(loop), get(volume));
+		);
+	</action>
+	<plugin name="cms_gyro" api="gyro" keep="true" url="%VIEWER%/plugins/gyro2.js" enabled="false" />
 	<style name="cms_hotspot_default" url="assets/hotspot.png" edge="center" />
-
-	<scene name="scene_5ce0000000004000800000000000000a" title="link:language:translate(s_a)" thumburl="media/lobby/thumb.jpg">
+	<scene name="scene_5ce0000000004000800000000000000a" title="link:language:translate(s_5ce0000000004000800000000000000a)" thumburl="media/lobby/thumb.jpg">
 		<view hlookat="0" vlookat="0" fovtype="MFOV" fov="100" fovmin="70" fovmax="140" limitview="auto" />
 		<preview url="media/lobby/preview.jpg" />
 		<image>
 			<cube url="media/lobby/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,640,1280,2624" />
 		</image>
-		<hotspot name="hs_a0000000000040008000000000000001" style="cms_hotspot_default" ath="20" atv="8"
-			tooltip="link:language:translate(h_1)" cms_animation="pulse"
-			onclick="loadscene(scene_5ce0000000004000800000000000000b, null, MERGE, BLEND(0.5));" />
-		<hotspot name="hs_a0000000000040008000000000000002" type="text" ath="-25" atv="0"
-			text="link:language:translate(h_2)" css="color:#FFFFFF; font-size:16px;" bgcolor="0x000000" bgalpha="0.6" padding="6 10"
-			onclick="js(cms4vr.hotspot(get(name)));" />
-		<hotspot name="hs_a0000000000040008000000000000003" fillcolor="0xD4AF37" fillalpha="0.25"
-			bordercolor="0xD4AF37" borderalpha="1" borderwidth="2" onclick="js(cms4vr.hotspot(get(name)));">
+		<hotspot name="hs_a0000000000040008000000000000001" style="cms_hotspot_default" ath="20" atv="8" edge="center" tooltip="link:language:translate(t_a0000000000040008000000000000001)" cms_animation="pulse" onclick="loadscene(scene_5ce0000000004000800000000000000b, null, MERGE, BLEND(0.5));" />
+		<hotspot name="hs_a0000000000040008000000000000002" type="text" text="link:language:translate(h_a0000000000040008000000000000002)" css="color:#FFFFFF; font-size:16px;" bgcolor="0x000000" bgalpha="0.6" padding="6 10" ath="-25" atv="0" onclick="js(cms4vr.hotspot(get(name)));" />
+		<hotspot name="hs_a0000000000040008000000000000003" fillcolor="0xD4AF37" fillalpha="0.25" bordercolor="0xD4AF37" borderalpha="1" borderwidth="2" onclick="js(cms4vr.hotspot(get(name)));">
 			<point ath="-10" atv="15" />
 			<point ath="10" atv="15" />
 			<point ath="10" atv="28" />
 			<point ath="-10" atv="28" />
 		</hotspot>
-		<hotspot name="hs_a0000000000040008000000000000004" url="%VIEWER%/plugins/videoplayer.js" videourl="media/intro.mp4"
-			posterurl="media/intro.jpg" ath="45" atv="-5" distorted="true" width="480" height="270" pausedonstart="true" loop="true" />
-		<hotspot name="hs_a0000000000040008000000000000005" style="cms_hotspot_default" ath="-50" atv="5"
-			onclick="playsound(a5, 'media/welcome.mp3', false, 0.8);" />
+		<hotspot name="hs_a0000000000040008000000000000004" url="%VIEWER%/plugins/videoplayer.js" videourl="media/intro.mp4" posterurl="media/intro.jpg" width="480" height="270" pausedonstart="true" loop="true" ath="45" atv="-5" distorted="true" onclick="togglepause();" />
+		<hotspot name="hs_a0000000000040008000000000000005" style="cms_hotspot_default" cms_audiourl="media/welcome.mp3" ath="-50" atv="5" onclick="cms_toggle_audio(false, 0.8);" />
 	</scene>
-
-	<scene name="scene_5ce0000000004000800000000000000b" title="link:language:translate(s_b)" thumburl="media/pool/thumb.jpg">
+	<scene name="scene_5ce0000000004000800000000000000b" title="link:language:translate(s_5ce0000000004000800000000000000b)" thumburl="media/pool/thumb.jpg">
 		<view hlookat="90" vlookat="0" fovtype="MFOV" fov="100" limitview="auto" />
 		<preview url="media/pool/preview.jpg" />
 		<image>
 			<cube url="media/pool/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,640,1280,2624" />
 		</image>
-		<hotspot name="hs_a0000000000040008000000000000006" style="cms_hotspot_default" ath="90" atv="8"
-			onclick="loadscene(scene_5ce0000000004000800000000000000a, null, MERGE, BLEND(0.5));" />
+		<hotspot name="hs_a0000000000040008000000000000006" style="cms_hotspot_default" ath="90" atv="8" onclick="loadscene(scene_5ce0000000004000800000000000000a, null, MERGE, BLEND(0.5));" />
 	</scene>
 </krpano>

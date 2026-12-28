@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "0f6c1e2a-0000-4000-8000-000000000001",
+    "slug": "full-tour",
+    "title": {
+      "vi": "Tour đầy đủ",
+      "en": "Full tour"
+    },
+    "description": {
+      "vi": "",
+      "en": ""
+    },
+    "defaultLocale": "vi",
+    "locales": [
+      "vi",
+      "en",
+      "zh-TW"
+    ],
+    "startSceneId": "5ce00000-0000-4000-8000-000000000001"
+  },
+  "scenes": [
+    {
+      "id": "5ce00000-0000-4000-8000-000000000001",
+      "xmlName": "scene_5ce00000000040008000000000000001",
+      "name": {
+        "vi": "Sảnh \"chính\"",
+        "en": "Lobby",
+        "zh-TW": "大廳"
+      },
+      "categoryIds": [],
+      "thumbUrl": "media/lobby/thumb.png",
+      "mapPosition": {
+        "lat": 12.25,
+        "lng": 109.19,
+        "heading": 45
+      }
+    },
+    {
+      "id": "5ce00000-0000-4000-8000-000000000002",
+      "xmlName": "scene_5ce00000000040008000000000000002",
+      "name": {
+        "vi": "Hồ bơi",
+        "en": "Pool"
+      },
+      "categoryIds": [],
+      "thumbUrl": "media/pool/thumb.png",
+      "mapPosition": {
+        "lat": 12.251,
+        "lng": 109.191
+      }
+    },
+    {
+      "id": "5ce00000-0000-4000-8000-000000000003",
+      "xmlName": "scene_5ce00000000040008000000000000003",
+      "name": {
+        "vi": "Phòng",
+        "en": ""
+      },
+      "categoryIds": [],
+      "thumbUrl": "media/room/thumb.png"
+    }
+  ],
+  "menu": [
+    {
+      "id": "3e000000-0000-4000-8000-000000000001",
+      "label": {
+        "vi": "Tham quan",
+        "en": "Explore"
+      },
+      "action": null,
+      "children": [
+        {
+          "id": "3e000000-0000-4000-8000-000000000002",
+          "label": {
+            "vi": "Hồ bơi",
+            "en": "Pool"
+          },
+          "action": {
+            "type": "loadScene",
+            "sceneId": "5ce00000-0000-4000-8000-000000000002"
+          },
+          "children": []
+        }
+      ]
+    }
+  ],
+  "rooms": [],
+  "hotspots": {
+    "hs_a0000000000040008000000000000002": {
+      "action": {
+        "type": "openInfo",
+        "title": {
+          "vi": "Lễ tân",
+          "en": "Reception"
+        },
+        "body": {
+          "vi": "\u003cp>Phục vụ 24/7\u003c/p>",
+          "en": "\u003cp>Open 24/7\u003c/p>"
+        }
+      },
+      "onOver": {
+        "type": "openPopup",
+        "url": "https://example.com/over"
+      }
+    },
+    "hs_a0000000000040008000000000000003": {
+      "action": {
+        "type": "openUrl",
+        "url": "tel:+84900000000",
+        "target": "_top"
+      }
+    },
+    "hs_a0000000000040008000000000000004": {
+      "action": {
+        "type": "openForm",
+        "form": "booking"
+      }
+    },
+    "hs_a0000000000040008000000000000008": {
+      "action": {
+        "type": "openGallery",
+        "items": [
+          {
+            "url": "media/g1.png",
+            "thumbUrl": "media/g1t.png",
+            "type": "image"
+          }
+        ]
+      }
+    }
+  },
+  "plugins": {
+    "gyro": true,
+    "webvr": true,
+    "radar": true,
+    "map": "openstreetmap"
+  }
+}

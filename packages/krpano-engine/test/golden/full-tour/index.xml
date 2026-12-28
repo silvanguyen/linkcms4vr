@@ -1,0 +1,9 @@
+<krpano version="1.25" language="vi" defaultlanguage="vi">
+	<include url="tour.xml" />
+	<include url="skin/skin.xml" />
+	<include url="advanced.xml" />
+	<include url="branding.xml" />
+	<action name="cms_startup" autorun="onstart">
+		if(xml.scene === null, loadscene(scene_5ce00000000040008000000000000001, null, MERGE));
+	</action>
+</krpano>

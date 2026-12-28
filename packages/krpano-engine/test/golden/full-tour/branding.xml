@@ -1,0 +1,29 @@
+<krpano>
+	<cms_branding logo="%FIRSTXML%/assets/brand.png" href="https://example.com/?a=1&amp;b=2" />
+	<layer name="cms_brand" type="image" url="assets/brand.png" keep="true" parent="OVERLAY" align="righttop" edge="righttop" x="16" y="16" ox="0" oy="0" width="prop" height="32" scale="1" rotate="0" alpha="1" visible="true" enabled="true" zorder="9999" onclick="openurl(get(cms_branding.href), _blank);" />
+	<action name="cms_brand_guard" type="Javascript">
+		<![CDATA[
+var fixed = {"parent":"OVERLAY","align":"righttop","edge":"righttop","x":16,"y":16,"ox":0,"oy":0,"width":"prop","height":32,"scale":1,"rotate":0,"alpha":1,"visible":true,"enabled":true,"zorder":9999};
+var brand = krpano.get('layer[cms_brand]');
+var url = krpano.get('cms_branding.url_seen');
+if (!brand) {
+	brand = krpano.actions.addlayer('cms_brand');
+	brand.keep = true;
+	brand.type = 'image';
+	brand.onclick = "openurl(get(cms_branding.href), _blank);";
+	brand.url = krpano.get('cms_branding.logo');
+	url = null;
+}
+if (!url) krpano.set('cms_branding.url_seen', brand.url);
+else if (brand.url !== url) brand.url = url;
+for (var key in fixed) if (String(brand[key]) !== String(fixed[key])) brand[key] = fixed[key];
+krpano.get('layer').getArray().forEach(function (layer) {
+	if (layer !== brand && Number(layer.zorder) >= 9999) layer.zorder = 9998;
+});
+]]>
+	</action>
+	<action name="cms_brand_start" autorun="onstart">
+		<![CDATA[cms_brand_guard(); setinterval(cms_brand_guard, 1, cms_brand_guard());]]>
+	</action>
+	<events name="cms_brand_events" keep="true" onnewscene="cms_brand_guard();" onresize="cms_brand_guard();" />
+</krpano>
