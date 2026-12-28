@@ -3,8 +3,8 @@ id: M01
 title: Nền tảng và đăng nhập
 deps: [M00]
 size: L
-status: todo
-updated:
+status: doing
+updated: 2026-12-28
 ---
 
 # M01: Nền tảng và đăng nhập
