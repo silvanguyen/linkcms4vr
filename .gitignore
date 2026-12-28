@@ -27,3 +27,6 @@ Thumbs.db
 
 # Prisma client sinh tự động
 /packages/db/src/generated/
+
+# Next.js tự sinh
+next-env.d.ts
