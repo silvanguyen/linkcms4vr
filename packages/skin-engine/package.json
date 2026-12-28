@@ -5,11 +5,23 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "eslint .",
-    "test": "vitest run --passWithNoTests"
+    "build": "tsc -p tsconfig.build.json && node scripts/build-runtime.mjs",
+    "dev": "node scripts/build-runtime.mjs && tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.runtime.json",
+    "lint": "eslint . ../../skins",
+    "test": "vitest run",
+    "demo": "node scripts/demo.mjs",
+    "check:viewer": "node scripts/check-viewer.mjs"
   },
-  "dependencies": {"@cms4vr/contracts": "workspace:*"}
+  "dependencies": {
+    "@cms4vr/contracts": "workspace:*",
+    "@cms4vr/krpano-engine": "workspace:*",
+    "fflate": "^0.8.4",
+    "saxes": "^6.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "puppeteer-core": "^24.43.1"
+  }
 }

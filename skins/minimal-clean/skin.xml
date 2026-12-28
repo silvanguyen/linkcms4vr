@@ -1,0 +1,19 @@
+<krpano>
+	<!-- Phần trong canvas chỉ có radar hướng nhìn. Nút bấm và bảng nằm ở skin.js, skin.css -->
+	<layer name="skin_root" type="container" keep="true" width="100%" height="100%" bgcapture="false">
+		<layer name="skin_radar" type="container" keep="true" visible="false" maskchildren="true"
+		       align="righttop" x="16" y="72" width="72" height="72"
+		       bgcolor="get:skin_settings.surface" bgalpha="0.75" bgroundedge="36" bgborder="2 0xFFFFFF 0.9" />
+	</layer>
+
+	<!-- Có bản đồ thì radar nằm trên bản đồ, không cần vòng tròn riêng -->
+	<action name="skin_start" autorun="onstart">
+		if(cms_features.radar AND !cms_features.map AND skin_settings.show_radar,
+			addlayer(skin_radar_cone);
+			layer[skin_radar_cone].loadstyle(cms_radar);
+			set(layer[skin_radar_cone], parent=skin_radar, keep=true, align=center, enabled=false, scale=0.6,
+				fillcolor=get(skin_settings.accent), fillalpha=0.8);
+			set(layer[skin_radar].visible, true);
+		);
+	</action>
+</krpano>

@@ -59,7 +59,7 @@ loadpano('index.xml?skin=gold', null, REMOVESCENES, BLEND(0.3), loadscene(<scene
 ```
 
 Phát hiện quan trọng: phần tử `keep="true"` **sống sót** qua `loadpano`, nên skin mới không thay được layer cũ cùng tên.
-Quy ước bắt buộc cho skin (M04):
+Quy ước bắt buộc cho skin (`validateSkin` trong `packages/skin-engine` kiểm lúc phát hành):
 
 - Mọi layer nằm dưới `skin_root`; tên layer, style, action, events đều bắt đầu bằng `skin_`.
 - Đổi skin phải gỡ `skin_root` và `skin_events` trước.
@@ -113,7 +113,7 @@ Hiện thực: [`packages/krpano-engine`](../packages/krpano-engine/README.md). 
 |---|---|
 | `index.xml` | include theo thứ tự: `tour.xml`, `skin/skin.xml`, `advanced.xml` (nếu có), `branding.xml`; action khởi động |
 | `tour.xml` | `<languages>`, plugin, style, `<scene>` |
-| `skin/…` | file skin đã ghép tham số (`<skin_settings>`) |
+| `skin/…` | file skin đã ghép tham số: `<skin_settings>` trong `skin.xml`, `settings.css`, `settings.json` |
 | `branding.xml` | logo nhà cung cấp, `zorder="9999"`, do engine sinh |
 | `data.json` | menu, phòng, action của hotspot cho runtime |
 

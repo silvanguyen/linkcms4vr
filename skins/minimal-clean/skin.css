@@ -1,0 +1,126 @@
+/* Minimal Clean. Biến --skin-* lấy từ settings.css, thuộc tính data-* do runtime đặt theo tham số. */
+.cms-tour {
+  --cms-surface: var(--skin-surface);
+  --cms-text: var(--skin-text-color);
+  --cms-accent: var(--skin-accent);
+  --cms-on-accent: var(--sk-on-accent, #fff);
+  --cms-radius: calc(var(--skin-radius) * 1px);
+  --cms-font: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --sk-gap: 16px;
+  --sk-edge: 16px;
+  --sk-button: 44px;
+  --sk-shadow: 0 4px 20px rgb(0 0 0 / .22);
+}
+.cms-tour:has(> .cms-root[data-font='serif']) { --cms-font: Cambria, 'Noto Serif', 'Times New Roman', serif; }
+.cms-tour:has(> .cms-root[data-font='rounded']) { --cms-font: ui-rounded, 'Nunito', 'Varela Round', 'Arial Rounded MT Bold', system-ui, sans-serif; }
+
+.cms-root { font-size: 15px; line-height: 1.45; }
+.cms-root button { font: inherit; color: inherit; cursor: pointer; }
+.cms-root :focus-visible { outline: 3px solid var(--skin-accent); outline-offset: 2px; box-shadow: 0 0 0 2px var(--skin-surface); }
+.cms-root svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.cms-root[data-icon-set='bold'] svg { stroke-width: 2.6; }
+
+/* Màn hình chờ */
+.sk-loading {
+  position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  padding: 24px; text-align: center; background: var(--skin-surface); transition: opacity .5s, visibility .5s;
+}
+.sk-loading.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.sk-loading img { max-width: min(220px, 60vw); max-height: 120px; }
+.sk-loading strong { font-size: 24px; line-height: 1.25; }
+.sk-loading p { margin: 0; }
+.sk-loading__bar { width: 160px; height: 3px; overflow: hidden; border-radius: 2px; background: color-mix(in srgb, var(--skin-text-color) 15%, transparent); }
+.sk-loading__bar::before { content: ''; display: block; width: 40%; height: 100%; background: var(--skin-accent); animation: sk-slide 1.2s infinite ease-in-out; }
+@keyframes sk-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+
+/* Logo và tên scene. Chừa chỗ cho logo nhà cung cấp ở góc trên */
+.sk-top {
+  position: absolute; left: var(--sk-edge); right: var(--sk-edge); top: var(--sk-edge); display: flex; align-items: center; gap: 12px;
+  pointer-events: none; color: #fff; text-shadow: 0 1px 4px rgb(0 0 0 / .7);
+}
+.sk-top img { max-width: 160px; max-height: 48px; filter: drop-shadow(0 1px 3px rgb(0 0 0 / .4)); }
+.sk-top strong { min-width: 0; overflow: hidden; font-size: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.cms-root[data-brand='lefttop'] .sk-top { padding-left: calc(var(--cms-brand-width) + 12px); }
+.cms-root[data-brand='righttop'] .sk-top { padding-right: calc(var(--cms-brand-width) + 12px); }
+
+.sk-watermark { position: absolute; left: 50%; top: 50%; max-width: 40%; max-height: 40%; transform: translate(-50%, -50%); opacity: calc(var(--skin-watermark-opacity) / 100); pointer-events: none; }
+
+/* Thanh điều khiển */
+.sk-bar {
+  position: absolute; bottom: var(--sk-edge); left: 50%; display: flex; gap: 2px; max-width: calc(100% - 2 * var(--sk-edge)); padding: 5px;
+  transform: translateX(-50%); border-radius: var(--cms-radius); background: var(--skin-surface); box-shadow: var(--sk-shadow);
+}
+.sk-bar button {
+  position: relative; display: grid; place-items: center; flex: none; width: var(--sk-button); height: var(--sk-button); padding: 0; border: 0;
+  border-radius: max(calc(var(--cms-radius) - 5px), 0px); background: none;
+}
+.sk-bar button:hover { background: color-mix(in srgb, var(--skin-text-color) 9%, transparent); }
+.sk-bar button[aria-expanded='true'], .sk-bar button[aria-pressed='true'] { background: var(--skin-accent); color: var(--sk-on-accent); }
+.sk-more { display: none !important; }
+
+.cms-root[data-control-position='bottom-left'] .sk-bar { left: var(--sk-edge); transform: none; }
+.cms-root[data-control-position='bottom-right'] .sk-bar { left: auto; right: var(--sk-edge); transform: none; }
+.cms-root[data-control-position='top'] .sk-bar { top: calc(var(--sk-edge) + 56px); bottom: auto; }
+/* Logo nhà cung cấp cùng góc: thanh điều khiển nhường chỗ, không che logo */
+.cms-root[data-control-position='bottom-left'][data-brand='leftbottom'] .sk-bar,
+.cms-root[data-control-position='bottom-right'][data-brand='rightbottom'] .sk-bar { bottom: calc(var(--sk-edge) + 48px); }
+
+/* Nhãn khi rê chuột */
+@media (hover: hover) {
+  .sk-bar button::after {
+    content: attr(aria-label); position: absolute; bottom: calc(100% + 10px); left: 50%; padding: 4px 8px; transform: translateX(-50%);
+    border-radius: 6px; background: #111; color: #fff; font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s;
+  }
+  .cms-root[data-control-position='top'] .sk-bar button::after { bottom: auto; top: calc(100% + 10px); }
+  .sk-bar button:hover::after, .sk-bar button:focus-visible::after { opacity: 1; }
+}
+
+/* Bảng bên */
+.sk-panel {
+  position: absolute; left: var(--sk-edge); top: 80px; bottom: 88px; z-index: 3; display: flex; flex-direction: column; width: 320px;
+  height: fit-content; max-height: calc(100% - 168px); overflow: hidden; border-radius: var(--cms-radius); background: var(--skin-surface); box-shadow: var(--sk-shadow);
+}
+.cms-root[data-panel-side='right'] .sk-panel { left: auto; right: var(--sk-edge); }
+.cms-root[data-control-position='top'] .sk-panel { top: 140px; bottom: 16px; max-height: calc(100% - 200px); }
+.sk-panel header { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 16px; }
+.sk-panel h2 { margin: 0; font-size: 16px; }
+.sk-panel header button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; }
+.sk-panel__body { overflow: auto; padding: 0 10px 12px; }
+.sk-panel ul { margin: 0; padding: 0; list-style: none; }
+.sk-panel li ul { padding-left: 14px; }
+.sk-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 6px 10px; border: 0;
+  border-radius: max(calc(var(--cms-radius) - 6px), 0px); background: none; text-align: left; overflow-wrap: anywhere;
+}
+.sk-item:hover { background: color-mix(in srgb, var(--skin-text-color) 8%, transparent); }
+.sk-item[aria-current='true'] { background: var(--skin-accent); color: var(--sk-on-accent); }
+.sk-item > span { flex: 1; min-width: 0; }
+.sk-item > img { flex: none; width: 72px; height: 48px; border-radius: 6px; object-fit: cover; }
+.sk-item[aria-expanded] svg { flex: none; width: 18px; height: 18px; transition: transform .15s; }
+.sk-item[aria-expanded='true'] svg { transform: rotate(90deg); }
+.sk-panel p { margin: 0 6px 12px; white-space: pre-line; }
+.sk-panel input { width: 100%; min-height: 44px; margin-bottom: 8px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--skin-text-color) 30%, transparent); border-radius: max(calc(var(--cms-radius) - 6px), 0px); background: none; color: inherit; font: inherit; }
+
+/* Máy tính bảng và điện thoại */
+@media (max-width: 1023px) {
+  .sk-panel { width: 300px; }
+}
+@media (max-width: 767px), (max-height: 480px) {
+  .cms-tour { --sk-edge: 12px; }
+  .sk-bar .sk-secondary { display: none; }
+  .sk-more { display: grid !important; }
+  .sk-top strong { font-size: 16px; }
+  .sk-top img { max-width: 110px; max-height: 36px; }
+}
+@media (max-width: 767px) {
+  /* Thanh nằm giữa ở mọi lựa chọn phía dưới, và tránh logo nhà cung cấp ở góc dưới */
+  .cms-root[data-control-position^='bottom'] .sk-bar { left: 50%; right: auto; transform: translateX(-50%); }
+  .cms-root[data-control-position^='bottom'][data-brand$='bottom'] .sk-bar { bottom: calc(var(--sk-edge) + 52px); }
+  /* Bảng thành tấm trượt nằm trên thanh điều khiển */
+  .cms-root .sk-panel, .cms-root[data-panel-side='right'] .sk-panel { left: var(--sk-edge); right: var(--sk-edge); top: auto; bottom: calc(var(--sk-edge) + 66px); width: auto; max-height: 55%; }
+  .cms-root[data-brand$='bottom'] .sk-panel { bottom: calc(var(--sk-edge) + 118px); }
+  .cms-root[data-control-position='top'] .sk-panel { bottom: calc(var(--sk-edge) + 52px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cms-root *, .cms-root *::before { animation-duration: 3s !important; transition: none !important; }
+}

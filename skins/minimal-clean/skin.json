@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "slug": "minimal-clean",
+  "name": "Minimal Clean",
+  "version": "1.0.0",
+  "runtimeApi": 1,
+  "entry": {
+    "xml": "skin.xml",
+    "css": "skin.css",
+    "js": "skin.js"
+  },
+  "thumbnail": "thumbnail.jpg",
+  "params": [
+    {
+      "key": "logo",
+      "label": { "vi": "Logo khách sạn", "en": "Hotel logo" },
+      "group": { "vi": "Thương hiệu", "en": "Branding" },
+      "type": "image",
+      "default": null
+    },
+    {
+      "key": "watermark",
+      "label": { "vi": "Ảnh chìm", "en": "Watermark" },
+      "group": { "vi": "Thương hiệu", "en": "Branding" },
+      "type": "image",
+      "default": null
+    },
+    {
+      "key": "watermark_opacity",
+      "label": { "vi": "Độ đậm ảnh chìm (%)", "en": "Watermark opacity (%)" },
+      "group": { "vi": "Thương hiệu", "en": "Branding" },
+      "type": "number",
+      "default": 40,
+      "min": 5,
+      "max": 100,
+      "step": 5
+    },
+    {
+      "key": "welcome_text",
+      "label": { "vi": "Lời chào ở màn hình chờ", "en": "Loading screen message" },
+      "group": { "vi": "Thương hiệu", "en": "Branding" },
+      "type": "text",
+      "default": "",
+      "maxLength": 80
+    },
+    {
+      "key": "accent",
+      "label": { "vi": "Màu nhấn", "en": "Accent color" },
+      "group": { "vi": "Giao diện", "en": "Appearance" },
+      "type": "color",
+      "default": "#2563EB"
+    },
+    {
+      "key": "surface",
+      "label": { "vi": "Màu nền bảng điều khiển", "en": "Panel color" },
+      "group": { "vi": "Giao diện", "en": "Appearance" },
+      "type": "color",
+      "default": "#FFFFFF"
+    },
+    {
+      "key": "text_color",
+      "label": { "vi": "Màu chữ", "en": "Text color" },
+      "group": { "vi": "Giao diện", "en": "Appearance" },
+      "type": "color",
+      "default": "#111827"
+    },
+    {
+      "key": "font",
+      "label": { "vi": "Phông chữ", "en": "Font" },
+      "group": { "vi": "Giao diện", "en": "Appearance" },
+      "type": "enum",
+      "default": "sans",
+      "options": [
+        {
+          "value": "sans",
+          "label": { "vi": "Không chân", "en": "Sans serif" }
+        },
+        {
+          "value": "serif",
+          "label": { "vi": "Có chân", "en": "Serif" }
+        },
+        {
+          "value": "rounded",
+          "label": { "vi": "Bo tròn", "en": "Rounded" }
+        }
+      ]
+    },
+    {
+      "key": "icon_set",
+      "label": { "vi": "Bộ biểu tượng", "en": "Icon set" },
+      "group": { "vi": "Giao diện", "en": "Appearance" },
+      "type": "enum",
+      "default": "line",
+      "options": [
+        {
+          "value": "line",
+          "label": { "vi": "Nét mảnh", "en": "Line" }
+        },
+        {
+          "value": "bold",
+          "label": { "vi": "Nét đậm", "en": "Bold" }
+        }
+      ]
+    },
+    {
+      "key": "radius",
+      "label": { "vi": "Độ bo góc", "en": "Corner radius" },
+      "group": { "vi": "Giao diện", "en": "Appearance" },
+      "type": "number",
+      "default": 14,
+      "min": 0,
+      "max": 28,
+      "step": 1
+    },
+    {
+      "key": "control_position",
+      "label": { "vi": "Vị trí thanh điều khiển", "en": "Control bar position" },
+      "group": { "vi": "Bố cục", "en": "Layout" },
+      "type": "enum",
+      "default": "bottom",
+      "options": [
+        {
+          "value": "bottom",
+          "label": { "vi": "Giữa, dưới", "en": "Bottom center" }
+        },
+        {
+          "value": "bottom-left",
+          "label": { "vi": "Trái, dưới", "en": "Bottom left" }
+        },
+        {
+          "value": "bottom-right",
+          "label": { "vi": "Phải, dưới", "en": "Bottom right" }
+        },
+        {
+          "value": "top",
+          "label": { "vi": "Giữa, trên", "en": "Top center" }
+        }
+      ]
+    },
+    {
+      "key": "panel_side",
+      "label": { "vi": "Bảng mở ở phía", "en": "Panel side" },
+      "group": { "vi": "Bố cục", "en": "Layout" },
+      "type": "enum",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": { "vi": "Trái", "en": "Left" }
+        },
+        {
+          "value": "right",
+          "label": { "vi": "Phải", "en": "Right" }
+        }
+      ]
+    },
+    {
+      "key": "show_loading",
+      "label": { "vi": "Màn hình chờ", "en": "Loading screen" },
+      "group": { "vi": "Thành phần", "en": "Components" },
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "show_title",
+      "label": { "vi": "Tên scene", "en": "Scene title" },
+      "group": { "vi": "Thành phần", "en": "Components" },
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "show_navigation",
+      "label": { "vi": "Nút scene trước, sau", "en": "Previous and next scene" },
+      "group": { "vi": "Thành phần", "en": "Components" },
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "show_scenes",
+      "label": { "vi": "Danh sách scene", "en": "Scene list" },
+      "group": { "vi": "Thành phần", "en": "Components" },
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "show_menu",
+      "label": { "vi": "Menu", "en": "Menu" },
+      "group": { "vi": "Thành phần", "en": "Components" },
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "show_zoom",
+      "label": { "vi": "Phóng to, thu nhỏ", "en": "Zoom" },
+      "group": { "vi": "Thành phần", "en": "Components" },
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "show_info",
+      "label": { "vi": "Bảng thông tin", "en": "Info panel" },
+      "group": { "vi": "Thành phần", "en": "Components" },
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "show_share",
+      "label": { "vi": "Chia sẻ", "en": "Share" },
+      "group": { "vi": "Thành phần", "en": "Components" },
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "show_language",
+      "label": { "vi": "Đổi ngôn ngữ", "en": "Language switcher" },
+      "group": { "vi": "Thành phần", "en": "Components" },
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "show_map",
+      "label": { "vi": "Bản đồ thu nhỏ", "en": "Minimap" },
+      "group": { "vi": "Thành phần", "en": "Components" },
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "show_radar",
+      "label": { "vi": "Radar hướng nhìn", "en": "View radar" },
+      "group": { "vi": "Thành phần", "en": "Components" },
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "show_gyro",
+      "label": { "vi": "Xoay theo điện thoại", "en": "Gyroscope" },
+      "group": { "vi": "Thành phần", "en": "Components" },
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "show_vr",
+      "label": { "vi": "Kính VR", "en": "VR headset" },
+      "group": { "vi": "Thành phần", "en": "Components" },
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "show_fullscreen",
+      "label": { "vi": "Toàn màn hình", "en": "Fullscreen" },
+      "group": { "vi": "Thành phần", "en": "Components" },
+      "type": "boolean",
+      "default": true
+    }
+  ]
+}
