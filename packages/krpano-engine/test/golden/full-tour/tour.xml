@@ -15,7 +15,7 @@
 	</action>
 	<plugin name="cms_gyro" api="gyro" keep="true" url="%VIEWER%/plugins/gyro2.js" enabled="false" />
 	<include url="%VIEWER%/plugins/webvr.xml" />
-	<layer name="webvr_enterbutton" visible="false" />
+	<layer name="webvr_enterbutton" visible="false" autoalpha="false" />
 	<style name="cms_radar" url="%VIEWER%/plugins/radar.js" headingoffset="0" />
 	<include url="%VIEWER%/plugins/krpanomaps.xml" />
 	<layer name="cms_map" style="krpanomaps" keep="true" visible="false" align="rightbottom" width="320" height="220" lat="12.25" lng="109.19" zoom="16" onmapready="set(layer[cms_map].cms_ready, true); cms_sync_map();">

@@ -38,7 +38,8 @@ export function pluginElements(doc: TourDocument, report: (issue: BuildIssue) =>
     out.push(
       el('include', { url: `${VIEWER_PLUGINS}/webvr.xml` }),
       // webvr.xml tự vẽ nút vào VR; skin có nút riêng gọi webvr.enterVR()
-      el('layer', { name: 'webvr_enterbutton', visible: false }),
+      // webvr.xml đặt autoalpha="true" rồi tăng alpha, nên riêng visible="false" không đủ
+      el('layer', { name: 'webvr_enterbutton', visible: false, autoalpha: false }),
     )
   }
   if (radar) out.push(el('style', { name: 'cms_radar', url: `${VIEWER_PLUGINS}/radar.js`, headingoffset: 0 }))
