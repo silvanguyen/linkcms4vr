@@ -7,7 +7,7 @@
 | Mã | Module | Trạng thái | Phụ thuộc | Cỡ | Cập nhật |
 |---|---|---|---|---|---|
 | M00 | [Kiến trúc và hợp đồng](docs/plan/M00-architecture.md) | ✅ Xong | - | M | 2026-12-28 |
-| M01 | [Nền tảng và đăng nhập](docs/plan/M01-foundation.md) | 🔵 Đang làm | M00 | L | 2026-12-28 |
+| M01 | [Nền tảng và đăng nhập](docs/plan/M01-foundation.md) | 🟡 Chờ duyệt | M00 | L | 2026-12-28 |
 | M02 | [Media Library và xử lý panorama](docs/plan/M02-media.md) | ⬜ Chờ | M01 | L | - |
 | M03 | [KRPano Engine sinh XML](docs/plan/M03-krpano-engine.md) | ⬜ Chờ | M01 | M | - |
 | M04 | [Skin Engine](docs/plan/M04-skin-engine.md) | ⬜ Chờ | M01 | L | - |
@@ -23,7 +23,7 @@
 ```mermaid
 flowchart LR
   M00["M00 Kiến trúc và hợp đồng"]:::done
-  M01["M01 Nền tảng và đăng nhập"]:::doing
+  M01["M01 Nền tảng và đăng nhập"]:::review
   M02["M02 Media Library và xử lý panorama"]:::todo
   M03["M03 KRPano Engine sinh XML"]:::todo
   M04["M04 Skin Engine"]:::todo

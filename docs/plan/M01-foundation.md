@@ -3,7 +3,7 @@ id: M01
 title: Nền tảng và đăng nhập
 deps: [M00]
 size: L
-status: doing
+status: review
 updated: 2026-12-28
 ---
 
