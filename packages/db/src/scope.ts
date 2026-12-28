@@ -31,6 +31,9 @@ const READ = new Set([
 const CREATE = new Set(['create', 'createMany', 'createManyAndReturn'])
 const CHANGE = new Set(['update', 'updateMany', 'updateManyAndReturn', 'delete', 'deleteMany'])
 
+/** Cột ghi nhận ai làm: quyền xóa dựa vào createdById nên không được mạo hay sửa */
+const AUTHOR_FIELDS = ['createdById', 'publishedById', 'authorId'] as const
+
 const forbidden = (message: string) => new ScopeError('FORBIDDEN', message)
 const isObject = (v: unknown): v is Args => typeof v === 'object' && v !== null && !Array.isArray(v)
 
@@ -78,6 +81,12 @@ function checkData(model: ModelName, data: Args, scope: RequestScope): void {
       throw forbidden('Không được đổi tổ chức')
     }
   }
+}
+
+/** allowed = null: không được đặt lại; ngược lại chỉ được ghi chính mình */
+function checkAuthor(data: Args, allowed: string | null): void {
+  const bad = AUTHOR_FIELDS.find((f) => data[f] !== undefined && data[f] !== allowed)
+  if (bad) throw forbidden(`Không được đặt ${bad}`)
 }
 
 export function createScopedDb(base: PrismaClient, scope: RequestScope): ScopedDb {
@@ -128,6 +137,7 @@ export function createScopedDb(base: PrismaClient, scope: RequestScope): ScopedD
   async function prepareCreate(model: ModelName, policy: ModelPolicy, row: Args): Promise<Args> {
     checkData(model, row, scope)
     const data: Args = { ...row }
+    if (model !== 'Project') checkAuthor(data, scope.userId)
     if (model === 'Project') {
       if (scope.role !== 'CLIENT') throw forbidden('Không được tạo project')
       // Project do Client tạo: luôn tự phục vụ và người tạo nhận quyền sửa
@@ -178,6 +188,7 @@ export function createScopedDb(base: PrismaClient, scope: RequestScope): ScopedD
       }
       if (isObject(args.data)) {
         checkData(model, args.data, scope)
+        checkAuthor(args.data, null)
         if (scope.role === 'EDITOR' && args.data.projectId === null) {
           throw forbidden('Không được chuyển ra ngoài project')
         }
@@ -189,6 +200,7 @@ export function createScopedDb(base: PrismaClient, scope: RequestScope): ScopedD
     if (operation === 'upsert') {
       const update = args.update as Args
       checkData(model, update, scope)
+      checkAuthor(update, null)
       await checkParents(policy, update)
       const create = await prepareCreate(model, policy, args.create as Args)
       return { ...andWhere(args, writeFilter), create }

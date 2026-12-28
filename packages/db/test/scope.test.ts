@@ -139,6 +139,20 @@ describe('ghi', () => {
     ).rejects.toThrow(ScopeError)
   })
 
+  it('không mạo được người tạo (để xóa project của người khác)', async () => {
+    await expect(
+      clientA.project.update({ where: { id: ids.project }, data: { createdById: ids.clientA } }),
+    ).rejects.toThrow(ScopeError)
+    await expect(
+      clientA.media.create({
+        data: {
+          organizationId: ids.orgA, type: 'IMAGE', name: 'm', mimeType: 'image/png', sizeBytes: 1n,
+          storageKey: 'a/forged.png', createdById: ids.admin,
+        },
+      }),
+    ).rejects.toThrow(ScopeError)
+  })
+
   it('quyền VIEW không sửa được', async () => {
     const where = { projectId_userId: { projectId: ids.project, userId: ids.editor } }
     await db.projectMember.update({ where, data: { access: 'VIEW' } })
