@@ -106,8 +106,8 @@ chỉ làm khó việc sao chép cấu trúc tour; chi phí gần như bằng 0.
 
 ## 7. Quy tắc ánh xạ `TourDocument` → XML
 
-Ví dụ đầy đủ: [tour-document.json](examples/tour-document.json) → [examples/tour/](examples/tour/)
-(đã nạp thử bằng KRPano thật: `node spikes/krpano/check-example.mjs`).
+Hiện thực: [`packages/krpano-engine`](../packages/krpano-engine/README.md). Ví dụ do engine sinh:
+[tour-document.json](examples/tour-document.json) → [examples/tour/](examples/tour/).
 
 | File | Nội dung |
 |---|---|
@@ -127,18 +127,19 @@ Ví dụ đầy đủ: [tour-document.json](examples/tour-document.json) → [ex
 | hotspot `text` | `<hotspot type="text" text css bgcolor bgalpha padding>` |
 | hotspot `polygon` | `<hotspot fillcolor fillalpha bordercolor borderalpha borderwidth><point ath atv/>…` |
 | hotspot `video` | `<hotspot url="%VIEWER%/plugins/videoplayer.js" videourl posterurl>` |
-| hotspot `audio` | plugin `soundinterface.js` + `onclick="playsound(id, url, loop, volume)"` |
+| hotspot `audio` | plugin `soundinterface.js` + `cms_audiourl` + `onclick="cms_toggle_audio(loop, volume)"` |
 | action `loadScene` | `loadscene(scene_…, null, MERGE, BLEND(0.5));` (kèm `lookat` nếu có view) |
-| action khác | `js(cms4vr.hotspot(get(name)));`, payload nằm trong `data.json` |
+| action khác | `js(cms4vr.hotspot(get(name)));`, thêm tham số `'over'` hoặc `'out'` cho `onOver`, `onOut`; payload nằm trong `data.json` |
 | thuộc tính riêng của CMS | tiền tố `cms_` |
 
 ### Quy tắc an toàn (M03 bắt buộc có test)
 
 1. Chuỗi người dùng **không bao giờ** đi vào thuộc tính action (`on*`). Action chỉ chứa ID do hệ thống sinh và số.
-2. KRPano diễn giải giá trị bắt đầu bằng `calc:`, `get:`, `data:`, `link:`; engine chặn hoặc vô hiệu các tiền tố này
-   trong chữ người dùng, kể cả sau khoảng trắng.
-3. Text/layer hiển thị HTML: escape hai lớp (HTML rồi XML) như `&amp;lt;24h&amp;gt;`.
+2. KRPano diễn giải giá trị bắt đầu bằng `calc:`, `get:`, `data:`, `link:`, **kể cả trong `<languages>`**, và BBCode `[b]`.
+3. Vì vậy chữ người dùng đi qua `safeText()`: mọi ký tự đặc biệt thành entity số rồi mới escape XML (`<` → `&amp;#60;`,
+   `:` → `&amp;#58;`). Chỉ escape HTML như bản nháp M00 là chưa đủ: tên `get:version` hiện ra số phiên bản.
 4. URL asset do hệ thống tạo; không chứa `%`, `$` (trừ mẫu tile `%s %l %v %h` và `%VIEWER%` do engine viết).
 5. Rich text chỉ đi qua `data.json`, đã làm sạch ở server.
 
-M03 cần thử lại quy tắc 2 và 3 với chuỗi tấn công trên viewer thật; ví dụ hiện tại mới kiểm `"`, `<`, `>`.
+Đã thử 21 chuỗi tấn công trên viewer 1.25 thật (`pnpm --filter @cms4vr/krpano-engine check:viewer`): chữ hiện đúng nguyên
+văn, không chuỗi nào chạy được mã. Hệ quả: `scene.title`, `tooltip` đọc từ KRPano là HTML; code JS cần chữ thuần thì lấy từ `data.json`.

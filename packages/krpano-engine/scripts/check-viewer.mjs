@@ -70,7 +70,7 @@ const server = createServer(async (req, res) => {
     if (file === '') return send(PAGE, 'text/html')
     if (files.has(file)) return send(files.get(file), TYPES[extname(file)])
     if (file.endsWith('.mp4')) return send(await readFile(join(examples, 'inline-video-players/cats.mp4')), TYPES['.mp4'])
-    if (file.endsWith('.mp3')) return send(await readFile(join(examples, 'directional3dsound/ping.mp3')), TYPES['.mp3'])
+    if (file.endsWith('.mp3')) return send(await readFile(join(examples, 'directional3dsound/fx_loop.mp3')), TYPES['.mp3'])
     if (/^(media|assets)\/.*\.png$/.test(file)) return send(/icons|assets/.test(file) ? ICON : file.endsWith('preview.png') ? PREVIEW : TILE, 'image/png')
     res.writeHead(404).end()
   } catch {
@@ -153,14 +153,14 @@ async function checkFull() {
     JSON.stringify([[h(2)], [h(3)], [h(1), 'over']]), await t.page.evaluate('calls'))
   const playing = () => t.page.evaluate((n) => { const s = window.krpano.get(`sound[${n}]`); return Boolean(s && !s.paused) }, h(5))
   await click(5)
-  await sleep(300)
-  const on = await playing()
+  // File phải tải xong mới phát, nên chờ trạng thái thay vì chờ thời gian cố định
+  const until = async (ok) => { for (let i = 0; i < 100 && !(await ok()); i++) await sleep(50); return ok() }
+  const on = await until(playing)
   await click(5)
   await sleep(200)
   check('full', 'audio bật rồi tắt', on && !(await playing()), { on, off: await playing() })
   await click(4)
-  await sleep(700)
-  check('full', 'video chạy khi bấm', (await t.get(`hotspot[${h(4)}].ispaused`)) === false, await t.get(`hotspot[${h(4)}].ispaused`))
+  check('full', 'video chạy khi bấm', await until(async () => (await t.get(`hotspot[${h(4)}].ispaused`)) === false), await t.get(`hotspot[${h(4)}].ispaused`))
   const before = (await t.context.pages()).length
   await t.call('callwith(layer[cms_brand], onclick)')
   await sleep(700)
