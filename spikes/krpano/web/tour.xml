@@ -1,0 +1,14 @@
+<krpano version="1.25">
+	<scene name="scene_lobby" title="Lobby">
+		<view hlookat="0" vlookat="0" fov="100" />
+		<preview url="/tiles/lobby/preview.jpg" />
+		IMAGE_LOBBY
+		<hotspot name="hs_go_pool" style="skin_hotspot" ath="20" atv="5" linkedscene="scene_pool" />
+	</scene>
+	<scene name="scene_pool" title="Pool">
+		<view hlookat="0" vlookat="0" fov="100" />
+		<preview url="/tiles/pool/preview.jpg" />
+		IMAGE_POOL
+		<hotspot name="hs_go_lobby" style="skin_hotspot" ath="-20" atv="5" linkedscene="scene_lobby" />
+	</scene>
+</krpano>
