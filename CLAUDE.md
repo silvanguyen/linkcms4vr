@@ -40,6 +40,19 @@ Trả lời và viết tài liệu bằng tiếng Việt. Code, tên biến và 
 - Mọi XML sinh qua `packages/krpano-engine`. Không nối chuỗi XML ở nơi khác; luôn escape dữ liệu người dùng.
 - Nhúng viewer với `passQueryParameters:false`. Không che hay gỡ mục krpano trong context menu.
 
+## Khách hàng tự tạo tour (đã chốt)
+
+- Super Admin, Admin, Editor là nhân viên công ty vận hành CMS. **Client** là người của khách hàng, thuộc một `organization`.
+- Client **được**: tạo, sửa, preview, publish tour; quản lý media, scene, hotspot, menu, phòng, lead; chọn skin và chỉnh tham số
+  skin bằng form. Tất cả chỉ trong organization của mình.
+- Client **không được**: xem hay sửa mã skin, XML, JS, CSS; cấu hình plugin bằng mã; xem license, đường dẫn hay cấu hình KRPano;
+  xuất ZIP; gỡ logo nhà cung cấp. Chặn ở **API**, ẩn trên giao diện là chưa đủ.
+- License KRPano là của công ty, chỉ nằm trong biến môi trường hay file trên server. Không trả qua API, không ghi log, không lưu database.
+- **Tour tự phục vụ** (`project.selfService = true`): do Client tạo hoặc Client có quyền sửa. Cờ này bật rồi thì không tắt được. Theo
+  [Hosting License](https://krpano.com/buy/hostinglicense/), tour loại này không được tải về hay tự host, phải luôn hiện logo nhà cung cấp,
+  và viewer phải khóa domain bằng `krpanotools protect`. Khách vẫn được nhúng ở mọi nơi bằng iframe.
+- Mọi truy vấn dữ liệu nghiệp vụ phải lọc theo organization. Mỗi endpoint mới có test: Client của tổ chức A không đọc hay sửa được dữ liệu của B.
+
 ## Chất lượng
 
 - TypeScript strict; validate mọi đầu vào API bằng schema trong `packages/contracts`.

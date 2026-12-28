@@ -19,6 +19,7 @@ Danh mục và hệ thống menu đa cấp điều khiển tour.
 
 ## Công việc
 1. Danh mục: CRUD, lồng nhau, slug, thứ tự; gán cho project và scene; lọc theo danh mục.
+   Danh mục và menu global do công ty quản lý, Client chỉ dùng và ghi đè trong project của mình.
 2. Menu: global hoặc theo project; project dùng menu global thì có thể ghi đè. Cây kéo thả nhiều cấp, nhãn đa ngôn ngữ, icon, ẩn/hiện.
 3. Mục menu dùng chung bộ `HotspotAction` trong contracts: chuyển scene, mở popup, gallery, form, URL; hoặc chỉ là nhóm.
 4. Đưa menu vào `TourDocument` để skin hiển thị. Tự tạo menu từ danh sách scene theo danh mục.

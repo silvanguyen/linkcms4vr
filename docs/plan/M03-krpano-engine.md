@@ -28,10 +28,13 @@ Thư viện TypeScript thuần: `TourDocument` → bộ file XML KRPano. Không 
 6. Plugin tùy chọn: Gyro2, WebVR, Radar, bản đồ. Đa ngôn ngữ bằng `<languages>` và `translate()`.
 7. `validateXml(xml)`: đúng cú pháp, phần tử và thuộc tính đã biết, tham chiếu scene/style tồn tại; lỗi có số dòng.
    Gộp XML nâng cao của người dùng ở điểm chèn cố định, không ghi đè phần tự sinh.
-8. README có ví dụ gọi.
+8. Logo nhà cung cấp do **engine** chèn, sau skin và XML nâng cao, cho mọi tour `selfService`. Skin, tham số hay dữ liệu tour không tắt hay che được bằng
+   đường chính thức. Vị trí chọn được trong vài phương án định sẵn.
+9. README có ví dụ gọi.
 
 ## Nghiệm thu
 - [ ] Test golden file cho mọi loại scene và hotspot
 - [ ] Test chèn mã: tên scene/hotspot chứa `"`, `<`, `]]>`, `;`, `)` đều an toàn
+- [ ] Test: tour `selfService` luôn có logo nhà cung cấp với cả ba skin và khi có XML nâng cao
 - [ ] Tour 100 scene x 30 hotspot sinh dưới 1 giây
 - [ ] Mở output bằng KRPano 1.25 thật (kiểm thủ công): không có cảnh báo trong console

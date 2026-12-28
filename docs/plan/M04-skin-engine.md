@@ -23,10 +23,12 @@ Module Skin độc lập, **phần quan trọng nhất của dự án**: thêm, 
 2. Tách ba lớp: file skin (bố cục) → giá trị mặc định → giá trị riêng của project. Đổi màu hay logo cho một dự án không cần clone skin.
 3. `resolveSkin(skin, overrides)` trả về danh sách file để engine publish dùng; tham số đi vào XML qua `<skin_settings>`
    và vào CSS qua biến CSS. Giá trị sai kiểu bị từ chối.
+   Tham số do Client nhập nên không được là mã: không nhận CSS, HTML, JS hay action KRPano tự do.
 4. Giao diện runtime cho skin (JS): lấy danh sách scene, menu, ngôn ngữ; mở popup, gallery, form; nghe sự kiện đổi scene.
    Skin chỉ dùng giao diện này. Ghi rõ trong tài liệu.
 5. API: danh sách, tạo mới, clone, sửa file, lưu phiên bản và khôi phục, nhập/xuất ZIP (chống zip-slip, giới hạn dung lượng).
-   Skin có sẵn chỉ đọc, muốn sửa phải clone. Chỉ Admin trở lên được sửa mã.
+   Skin có sẵn chỉ đọc, muốn sửa phải clone. Chỉ Admin trở lên được đọc và sửa mã, clone, nhập/xuất.
+   Client chỉ nhận danh sách skin được phép dùng, thumbnail và schema tham số. Skin dùng riêng cho một organization được.
 6. Skin nền tảng **Minimal Clean**: control bar, điều hướng, danh sách scene, menu đa cấp, màn hình chờ, logo, watermark, info panel,
    gallery, chia sẻ, đổi ngôn ngữ, minimap/radar bật tắt được. Responsive desktop, tablet, mobile; dùng được bằng bàn phím.
 7. `skins/README.md`: hướng dẫn tạo skin mới trong 10 bước.
@@ -35,4 +37,5 @@ Module Skin độc lập, **phần quan trọng nhất của dự án**: thêm, 
 - [ ] Clone rồi đổi màu, logo, vị trí control bar, không sửa dòng code nào ngoài thư mục skin
 - [ ] Cùng một tour đổi skin mà dữ liệu tour không đổi
 - [ ] Minimal Clean chạy với tour mẫu tĩnh ở 3 kích thước màn hình
+- [ ] Test: Client gọi API đọc hay sửa mã skin đều nhận 403; tham số chứa mã bị từ chối
 - [ ] `packages/skin-engine` không import từ `apps/` hay từ database

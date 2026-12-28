@@ -27,10 +27,11 @@ Trình soạn hotspot trực quan trên ảnh 360°, ưu tiên hàng đầu là 
 5. Tùy biến: `ath/atv`, scale, alpha, rotation, distorted, edge, tooltip, icon riêng, animation (pulse, bounce, rotate), hiệu ứng khi rê chuột.
    Style dùng lại cho nhiều hotspot; thư viện preset cho khách sạn.
 6. Undo/redo, tự lưu có trạng thái, phím tắt, cảnh báo khi hai người cùng sửa (kiểm tra phiên bản).
-7. XML nâng cao cho từng hotspot với `validateXml`, chỉ Admin trở lên.
+7. XML nâng cao cho từng hotspot với `validateXml`, chỉ Admin trở lên. Client dùng đủ các công cụ trực quan còn lại;
+   nội dung rich text được làm sạch ở server.
 
 ## Nghiệm thu
 - [ ] Kéo hotspot giữ khoảng 60 fps trên scene 50 hotspot (đo và ghi số liệu vào handoff)
 - [ ] Vị trí sau khi lưu và tải lại trùng với lúc thả chuột ở mọi góc nhìn và mức zoom
 - [ ] Undo/redo đúng cho thêm, xóa, di chuyển và sửa thuộc tính
-- [ ] Mọi loại hotspot soạn được mà không cần viết XML
+- [ ] Mọi loại hotspot soạn được mà không cần viết XML, kiểm bằng tài khoản Client

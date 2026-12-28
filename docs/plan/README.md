@@ -43,7 +43,7 @@ node scripts/module.mjs finish 02   # kiểm tra lại, merge vào main, push, d
 Ba lệnh sau do phiên chat tự chạy. Trạng thái chỉ nằm ở một nơi là frontmatter của file module, `PROGRESS.md` được sinh ra từ đó.
 Mỗi module làm trong `.worktrees/mxx`, có cổng và database riêng nên các phiên không giẫm lên nhau.
 
-## Quyết định tạm (M00 xác nhận lại)
+## Quyết định (NestJS + Next.js đã chốt, phần còn lại M00 xác nhận)
 
 | Hạng mục | Chọn | Lý do |
 |---|---|---|
@@ -56,9 +56,10 @@ Mỗi module làm trong `.worktrees/mxx`, có cổng và database riêng nên c�
 
 ## Lưu ý về KRPano
 
-- **License.** [Thỏa thuận license](https://krpano.com/buy/license/) không cho cung cấp bản KRPano có license của bạn cho bên thứ ba trên
-  một nền tảng hosting nếu thiếu "krpano Hosting License", và không cho bên thứ ba dùng nó để tạo project mới. Vì vậy role **Client** mặc định
-  chỉ xem tour, lead và thống kê. Muốn khách tự tạo tour thì hỏi krpano GmbH về Hosting License trước.
+- **Hosting License là bắt buộc trước khi mở cho khách dùng.** Khách tự tạo tour nên cần [krpano Hosting License](https://krpano.com/buy/hostinglicense/)
+  (999 €/năm chưa VAT, giá xem ngày 2026-12-28), mua thêm bên cạnh license thường. Điều kiện chính: khách được nhúng bằng iframe nhưng không được
+  tải về tự host; luôn có logo nhà cung cấp không gỡ được; viewer phải khóa domain. Phát triển nội bộ bằng bản demo thì chưa cần mua.
+- **License của công ty** chỉ nằm trên server. Quyền của khách được chốt trong `CLAUDE.md`, mục "Khách hàng tự tạo tour".
 - **Repo đang public.** Viewer, tools và license nằm trong `vendor/krpano/`, đã được gitignore.
 - **`<skin>`.** Tài liệu gốc nhắc tới phần tử này nhưng XML reference 1.25 không có. Skin được làm bằng `<include>` và `<layer>`.
 - **Server.** Cắt tile cần chạy `krpanotools`, nên production cần VPS hoặc container, shared hosting thường không đủ.
